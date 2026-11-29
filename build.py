@@ -6,16 +6,20 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 WA = "555189418635"
 GROUP_URL = "https://chat.whatsapp.com/HXWQJ0QrizzGn6aFughBnk?s=cl&p=i&iam=2"
+# GA4 do site (G-XXXXXXX). Vazio = ainda não criado.
+GA4_ID = ""
 OG_IMG = "https://vanessakreitchmann.com.br/img/vanessa-hero.jpg"
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
 
 def tracking(pixel_id: str) -> str:
+    ga4 = f"gtag('config','{GA4_ID}');" if GA4_ID else ""
     return f"""
 <!-- Google Ads -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16849738415"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','AW-16849738415');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','AW-16849738415',{{allow_enhanced_conversions:true}});{ga4}</script>
+<script src="/js/origem.js"></script>
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','{pixel_id}');fbq('track','PageView');</script>
