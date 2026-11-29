@@ -9,7 +9,7 @@
   var CHAVE = 'vk_origem', DIAS = 30;
   // Rótulo do "Lead do site" no Google Ads (AW-16849738415/<rótulo>). Vazio = ainda não criado.
   var AW = 'AW-16849738415';
-  var AW_LEAD_LABEL = '';
+  var AW_LEAD_LABEL = 'L5SDCMGZgcIdEK-1yuI-'; // "Lead site (WhatsApp)", criada em 29/11/2026
 
   function nomeDe(src) {
     src = (src || '').toLowerCase();
