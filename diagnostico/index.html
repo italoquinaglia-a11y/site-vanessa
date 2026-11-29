@@ -104,7 +104,7 @@ function askTel(ph){return new Promise(res=>{reply.innerHTML=`<div class="row"><
   document.getElementById('sd').onclick=go;tx.onkeydown=e=>{if(e.key==='Enter')go()};tx.focus({preventScroll:true});scroll();})}
 async function pedirWhats(){
   if(!V.veioDoGoogle())return '';
-  await say("E qual o teu <b>WhatsApp com DDD</b>? É por ele que eu te passo os horários 😉");
+  await say("E qual o teu <b>WhatsApp com DDD</b>? É por ele que eu te passo os horários 😉<br><small style=\"opacity:.7\">Uso só pra te atender e pra medir meus anúncios.</small>");
   let t=await askTel("(11) 99999-9999");
   if(!V.telValido(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD?");t=await askTel("(11) 99999-9999");}
   return V.telValido(t)?t:'';
