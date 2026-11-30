@@ -236,7 +236,7 @@ HOME_BODY = f"""
   <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">Consultoria individual e paga por videochamada • Investimento informado ao final da pré-avaliação • Atendimento com horários limitados por semana</p>
 </div></section>
 
-<footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a></div></footer>
+<footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a> · <a href="/privacidade/">Política de privacidade</a></div></footer>
 
 <a class="wa-float" href="/diagnostico/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>
 
@@ -285,6 +285,40 @@ PAG_BODY = f"""
 </main>
 """
 
+
+# ---------------------------------------------------------------- POLÍTICA DE PRIVACIDADE
+PRIV_CSS = """
+.pv{max-width:760px;margin:0 auto;padding:48px 22px 80px;line-height:1.65}
+.pv h1{font-size:26px;margin-bottom:8px}.pv h2{font-size:17px;margin:28px 0 8px;color:var(--gold)}
+.pv p,.pv li{color:#ffffffcc;font-size:15px}.pv ul{padding-left:20px}.pv small{color:#ffffff66}
+.pv a{color:var(--gold)}
+"""
+PRIV_BODY = f"""
+<main class="pv">
+<h1>Política de Privacidade</h1>
+<small>Atualizada em 29/11/2026</small>
+<h2>Quem somos</h2>
+<p>Este site é da Vanessa Kreitchmann (VANESSA KREITCHMANN HOLLAND), que oferece consultoria personalizada para escolha de raquetes de beach tennis. Contato: <a href="https://wa.me/{WA}" target="_blank" rel="noopener">WhatsApp</a> ou Instagram <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a>.</p>
+<h2>Quais dados coletamos</h2>
+<ul>
+<li>As respostas que você dá no teste e na pré-avaliação (categoria, estilo de jogo, frequência, desconfortos, nome e WhatsApp).</li>
+<li>Dados de navegação: páginas visitadas, origem da visita (por exemplo, anúncio do Google, YouTube, Instagram) e identificadores de cookies.</li>
+</ul>
+<h2>Para que usamos</h2>
+<ul>
+<li>Falar com você pelo WhatsApp e oferecer a consultoria.</li>
+<li>Medir e melhorar os anúncios. Para isso usamos ferramentas do Google (Google Ads, Google Analytics, Gerenciador de Tags) e da Meta (pixel do Facebook/Instagram) e do TikTok. Quando você informa o WhatsApp, ele pode ser enviado a essas plataformas de forma criptografada (hash), apenas para medir resultados.</li>
+</ul>
+<h2>Com quem compartilhamos</h2>
+<p>Não vendemos seus dados. Eles só são compartilhados com as plataformas citadas acima e com prestadores que ajudam a operar o site e os anúncios, dentro das finalidades desta política.</p>
+<h2>Seus direitos (LGPD)</h2>
+<p>Você pode pedir a qualquer momento acesso, correção ou exclusão dos seus dados, ou revogar o consentimento, pelo WhatsApp acima. Você também pode bloquear cookies no seu navegador e ajustar a personalização de anúncios nas configurações do Google e da Meta.</p>
+<h2>Por quanto tempo guardamos</h2>
+<p>Pelo tempo necessário para o atendimento e para cumprir obrigações legais. Depois, os dados são excluídos ou anonimizados.</p>
+<p><a href="/">Voltar ao site</a></p>
+</main>
+"""
+
 # ---------------------------------------------------------------- 404 → home (mantém UTMs)
 NF_BODY = """
 <main class="box"><p class="k">Vanessa Kreitchmann</p><h1>Redirecionando…</h1><p><a href="/">Ir para a página inicial</a></p></main>
@@ -305,6 +339,7 @@ if __name__ == "__main__":
         GRUPO_BODY, GRUPO_CSS, pixel="1116193634600220", robots="noindex, nofollow"))
     write("pagamento-confirmado/index.html", page("Pagamento confirmado | Vanessa Kreitchmann", "Agende sua videochamada.",
         PAG_BODY, GRUPO_CSS, robots="noindex, nofollow"))
+    write("privacidade/index.html", page("Política de Privacidade | Vanessa Kreitchmann", "Como tratamos seus dados.", PRIV_BODY, PRIV_CSS))
     write("404.html", page("Vanessa Kreitchmann", "Consultoria de raquetes.", NF_BODY, GRUPO_CSS, robots="noindex"))
     chat = (ROOT / "diagnostico" / "chat.html").read_text(encoding="utf-8")
     write("diagnostico/index.html", page("Pré-avaliação da sua raquete | Vanessa Kreitchmann",
