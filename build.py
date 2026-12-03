@@ -187,7 +187,7 @@ def home_seo():
             },
         ],
     }
-    serialized = json.dumps(schema, ensure_ascii=False, indent=2).replace("<", r"<")
+    serialized = json.dumps(schema, ensure_ascii=False, indent=2).replace("<", r"\u003c")
     return (f'<link rel="canonical" href="{home}">\n'
             f'<script type="application/ld+json">\n{serialized}\n</script>')
 
