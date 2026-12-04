@@ -1,6 +1,7 @@
 """Gera o site estático da Vanessa Kreitchmann (substitui o Lovable).
 Uso: python3 build.py   → escreve os HTML na própria pasta.
 """
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -8,7 +9,8 @@ WA = "555189418635"
 GROUP_URL = "https://chat.whatsapp.com/HXWQJ0QrizzGn6aFughBnk?s=cl&p=i&iam=2"
 # GA4 do site (G-XXXXXXX). Vazio = ainda não criado.
 GA4_ID = "G-R9W1FW8V7S"  # propriedade 566249602 (conta Vanessa Kreitchmann), criada 29/11/2026
-OG_IMG = "https://vanessakreitchmann.com.br/img/vanessa-hero.jpg"
+SITE_URL = "https://vanessakreitchmann.com.br"
+OG_IMG = f"{SITE_URL}/img/vanessa-hero.jpg"
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">')
@@ -148,6 +150,47 @@ FAQ = [
  ("A consultoria substitui avaliação médica?","Não. A consultoria considera os desconfortos relatados para orientar a escolha da raquete, mas não substitui avaliação médica ou fisioterapêutica."),
  ("Como conheço o investimento e os horários?","Faça a pré-avaliação rápida: o investimento aparece no final e você continua pelo WhatsApp para ver os horários disponíveis."),
 ]
+
+def home_seo():
+    home = f"{SITE_URL}/"
+    person = {"@id": f"{home}#vanessa"}
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                **person,
+                "name": "Vanessa Kreitchmann",
+                "url": home,
+                "sameAs": ["https://www.instagram.com/vankreitchmann/"],
+            },
+            {
+                "@type": "Service",
+                "@id": f"{home}#consultoria",
+                "name": "Consultoria de raquetes de Beach Tennis",
+                "url": home,
+                "provider": person,
+                "serviceType": "Consultoria personalizada de raquetes",
+            },
+            {
+                "@type": "FAQPage",
+                "@id": f"{home}#faq",
+                "url": home,
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": question,
+                        "acceptedAnswer": {"@type": "Answer", "text": answer},
+                    }
+                    for question, answer in FAQ
+                ],
+            },
+        ],
+    }
+    serialized = json.dumps(schema, ensure_ascii=False, indent=2).replace("<", r"\u003c")
+    return (f'<link rel="canonical" href="{home}">\n'
+            f'<script type="application/ld+json">\n{serialized}\n</script>')
+
 
 HOME_BODY = f"""
 <header class="top"><div class="wrap">
@@ -334,7 +377,7 @@ def write(rel, html):
 if __name__ == "__main__":
     write("index.html", page("Consultoria de Raquetes | Vanessa Kreitchmann",
         "Consultoria personalizada para escolha da raquete ideal de beach tennis. Análise técnica, acompanhamento completo e mais performance em quadra.",
-        HOME_BODY, HOME_CSS))
+        HOME_BODY, HOME_CSS, extra_head=home_seo()))
     write("grupo/index.html", page("Grupo do WhatsApp | Vanessa Kreitchmann", "Grupo do WhatsApp da Vanessa Kreitchmann.",
         GRUPO_BODY, GRUPO_CSS, pixel="1116193634600220", robots="noindex, nofollow"))
     write("pagamento-confirmado/index.html", page("Pagamento confirmado | Vanessa Kreitchmann", "Agende sua videochamada.",
