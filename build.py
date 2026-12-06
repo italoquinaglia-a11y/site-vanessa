@@ -47,7 +47,7 @@ def page(title, desc, body, css="", pixel="905228488881016", robots=None, extra_
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{OG_IMG}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121212">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 {FONTS}
 {tracking(pixel)}
 {extra_head}
@@ -382,7 +382,7 @@ LINKS_CSS = """
 .lk a.b.wa{background:var(--wa);color:#fff;border:0}
 .lk .mini{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:12px;opacity:.8;margin-top:2px}
 .lk .soc{display:flex;justify-content:center;gap:18px;margin-top:22px}
-.lk .soc a{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid #333;font-size:13px;font-weight:700;text-decoration:none}
+.lk .soc a{width:46px;height:46px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid #333;color:#fff;text-decoration:none;transition:color .2s,border-color .2s}.lk .soc a:hover{color:var(--gold);border-color:var(--gold)}
 .lk .rod{margin-top:26px;font-size:11px;color:#777}
 """
 LINKS_BODY = """
@@ -396,9 +396,9 @@ LINKS_BODY = """
   <a class="b" href="/?utm_source=instagram&utm_medium=bio" data-ev="site">Como funciona a consultoria</a>
   <a class="b" href="https://www.mercadolivre.com.br/social/vanessakreitchmann" target="_blank" rel="noopener" data-ev="loja">VK Store<span class="mini">produtos aprovados por mim</span></a>
   <div class="soc">
-    <a href="https://instagram.com/vankreitchmann/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
-    <a href="https://www.youtube.com/@vankreitchmann5555" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
-    <a href="https://www.facebook.com/vanessakreitchmann" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+    <a href="https://instagram.com/vankreitchmann/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></a>
+    <a href="https://www.youtube.com/@vankreitchmann5555" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
+    <a href="https://www.facebook.com/vanessakreitchmann" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></a>
   </div>
   <p class="rod">vanessakreitchmann.com.br</p>
 </main>
@@ -416,6 +416,10 @@ LINKS_BODY = """
 })();
 </script>
 """
+
+LINKS_HEAD = """<link rel="canonical" href="https://vanessakreitchmann.com.br/links/">
+<meta property="og:url" content="https://vanessakreitchmann.com.br/links/"><meta property="og:site_name" content="Vanessa Kreitchmann"><meta property="og:locale" content="pt_BR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://vanessakreitchmann.com.br/links/","mainEntity":{"@type":"Person","name":"Vanessa Kreitchmann","jobTitle":"Especialista em raquetes de beach tennis","description":"Consultoria personalizada para escolher a raquete ideal de beach tennis. Mais de 90 mil consultorias realizadas.","image":"https://vanessakreitchmann.com.br/img/vanessa-perfil.jpg","url":"https://vanessakreitchmann.com.br/","sameAs":["https://instagram.com/vankreitchmann/","https://www.youtube.com/@vankreitchmann5555","https://www.facebook.com/vanessakreitchmann","https://www.mercadolivre.com.br/social/vanessakreitchmann"]}}</script>"""
 
 def write(rel, html):
     p = ROOT / rel
@@ -437,8 +441,8 @@ if __name__ == "__main__":
     write("diagnostico/index.html", page("Pré-avaliação da sua raquete | Vanessa Kreitchmann",
         "Responda 5 perguntas rápidas e receba a sua pré-avaliação no WhatsApp.",
         chat, "", robots="noindex"))
-    write("links/index.html", page("Vanessa Kreitchmann | Links", "Consultoria de raquetes, teste da raquete ideal, WhatsApp e loja da Vanessa Kreitchmann.",
-        LINKS_BODY, LINKS_CSS))
+    write("links/index.html", page("Vanessa Kreitchmann | Consultoria de raquetes de beach tennis", "Especialista em raquetes de beach tennis, com mais de 90 mil consultorias. Faça o teste da raquete ideal, agende sua consultoria pelo WhatsApp e veja os produtos que eu aprovo.",
+        LINKS_BODY, LINKS_CSS, extra_head=LINKS_HEAD))
     quiz = (ROOT / "quiz" / "quiz.html").read_text(encoding="utf-8")
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
