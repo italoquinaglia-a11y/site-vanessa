@@ -368,6 +368,55 @@ NF_BODY = """
 <script>location.replace('/'+location.search+location.hash)</script>
 """
 
+# ---------- /links: página da bio do Instagram (substitui o Taplink, 06/12/2026) ----------
+WA_BIO = "5551989418635"
+LINKS_CSS = """
+.lk{max-width:480px;margin:0 auto;padding:36px 20px 48px;text-align:center}
+.lk .av{width:108px;height:108px;border-radius:50%;object-fit:cover;margin:0 auto 14px;border:3px solid var(--gold)}
+.lk h1{font-size:22px;margin-bottom:4px}
+.lk .sub{color:#cfcfcf;font-size:14px;margin-bottom:6px}
+.lk .prova{color:var(--gold);font-weight:600;font-size:13px;margin-bottom:24px}
+.lk a.b{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;padding:16px 18px;margin:0 0 12px;border-radius:14px;text-decoration:none;font-family:Montserrat,sans-serif;font-weight:700;font-size:15px;background:var(--card);border:1px solid #333;color:#fff;transition:transform .15s}
+.lk a.b:active{transform:scale(.98)}
+.lk a.b.pri{background:var(--gold);color:var(--dark);border:0}
+.lk a.b.wa{background:var(--wa);color:#fff;border:0}
+.lk .mini{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:12px;opacity:.8;margin-top:2px}
+.lk .soc{display:flex;justify-content:center;gap:18px;margin-top:22px}
+.lk .soc a{width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;border:1px solid #333;font-size:13px;font-weight:700;text-decoration:none}
+.lk .rod{margin-top:26px;font-size:11px;color:#777}
+"""
+LINKS_BODY = """
+<main class="lk">
+  <img class="av" src="/img/vanessa-perfil.jpg" alt="Vanessa Kreitchmann" width="108" height="108">
+  <h1>Vanessa Kreitchmann</h1>
+  <p class="sub">Especialista em raquetes de beach tennis</p>
+  <p class="prova">+90 mil consultorias realizadas</p>
+  <a class="b pri" href="/quiz/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
+  <a class="b wa" id="lk-wa" href="https://api.whatsapp.com/send?phone=""" + WA_BIO + """&text=Ol%C3%A1%2C%20Vanessa!%20Vim%20pelo%20teu%20Instagram%20e%20quero%20saber%20da%20consultoria" data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>
+  <a class="b" href="/?utm_source=instagram&utm_medium=bio" data-ev="site">Como funciona a consultoria</a>
+  <a class="b" href="https://www.mercadolivre.com.br/social/vanessakreitchmann" target="_blank" rel="noopener" data-ev="loja">VK Store<span class="mini">produtos aprovados por mim</span></a>
+  <div class="soc">
+    <a href="https://instagram.com/vankreitchmann/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+    <a href="https://www.youtube.com/@vankreitchmann5555" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+    <a href="https://www.facebook.com/vanessakreitchmann" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+  </div>
+  <p class="rod">vanessakreitchmann.com.br</p>
+</main>
+<script>
+(function(){
+  // Quem chega pela bio vem do Instagram: guarda a origem (para o WhatsApp e o teste) se não houver outra.
+  try{ if(!localStorage.getItem('vk_origem')) localStorage.setItem('vk_origem', JSON.stringify({nome:'Instagram',google:false,t:Date.now()})); }catch(e){}
+  document.querySelectorAll('a[data-ev]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var ev=a.getAttribute('data-ev');
+      try{ if(ev==='whatsapp') fbq('track','Contact'); }catch(e){}
+      try{ gtag('event','clique_bio',{destino:ev}); }catch(e){}
+    });
+  });
+})();
+</script>
+"""
+
 def write(rel, html):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -388,6 +437,8 @@ if __name__ == "__main__":
     write("diagnostico/index.html", page("Pré-avaliação da sua raquete | Vanessa Kreitchmann",
         "Responda 5 perguntas rápidas e receba a sua pré-avaliação no WhatsApp.",
         chat, "", robots="noindex"))
+    write("links/index.html", page("Vanessa Kreitchmann | Links", "Consultoria de raquetes, teste da raquete ideal, WhatsApp e loja da Vanessa Kreitchmann.",
+        LINKS_BODY, LINKS_CSS))
     quiz = (ROOT / "quiz" / "quiz.html").read_text(encoding="utf-8")
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
