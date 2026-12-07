@@ -142,7 +142,9 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
   const precoPromocional = { pix: 312, cartao: 353 };
   const precoNormal = { pix: 390, cartao: 415 };
   const precoAtual = () => Date.now() < fimPromocao ? precoPromocional : precoNormal;
-  const investimento = ({ pix, cartao }) => `Investimento: <b>R$ ${pix} no PIX ou R$ ${cartao} em até 2x no crédito</b>.`;
+  const investimento = ({ pix, cartao }) => pix < precoNormal.pix
+    ? `Estamos na <b>Black</b>! De <s>R$ ${precoNormal.pix}</s> por <b>R$ ${pix} no PIX</b> ou <b>R$ ${cartao} em até 2x no crédito</b>.`
+    : `Investimento: <b>R$ ${pix} no PIX ou R$ ${cartao} em até 2x no crédito</b>.`;
   const opcoes = ({ pix, cartao }) => [`Completa — R$ ${pix} no PIX`, `Completa — R$ ${cartao} em até 2x no crédito`, "Express — R$ 197", "Quero tirar dúvidas antes"];
   let preco = precoAtual();
   await say(`Funciona assim: a <b>Consultoria Completa</b> é uma videochamada de 30 a 45 minutos comigo, com acompanhamento da adaptação. ${investimento(preco)}`);
