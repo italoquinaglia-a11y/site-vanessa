@@ -138,8 +138,8 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
     : ini ? `Obrigada, ${A.nome}! Pra quem tá começando, <b>acertar a primeira raquete</b> faz o jogo evoluir bem mais rápido.`
     : comp ? `Obrigada, ${A.nome}! Na categoria ${A.categoria}, <b>a configuração certa</b> faz muita diferença em controle e consistência nos torneios.`
     : `Obrigada, ${A.nome}! Com peso, balance e EVA alinhados ao teu estilo, dá pra ganhar controle e conforto.`);
-  const fimPromocao = Date.parse("2026-12-02T00:00:00-03:00");
-  const precoPromocional = { pix: 312, cartao: 348 };
+  const fimPromocao = Infinity; // Black: sem data de fim (Vanessa, 07/12/2026)
+  const precoPromocional = { pix: 312, cartao: 353 };
   const precoNormal = { pix: 390, cartao: 415 };
   const precoAtual = () => Date.now() < fimPromocao ? precoPromocional : precoNormal;
   const investimento = ({ pix, cartao }) => `Investimento: <b>R$ ${pix} no PIX ou R$ ${cartao} em até 2x no crédito</b>.`;
