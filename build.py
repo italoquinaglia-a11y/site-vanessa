@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 WA = "555189418635"
-GROUP_URL = "https://chat.whatsapp.com/HXWQJ0QrizzGn6aFughBnk?s=cl&p=i&iam=2"
+GROUP_URL = "https://chat.whatsapp.com/LCczLtFWGBV4lHPSXClOZQ"
 # GA4 do site (G-XXXXXXX). Vazio = ainda não criado.
 GA4_ID = "G-R9W1FW8V7S"  # propriedade 566249602 (conta Vanessa Kreitchmann), criada 29/11/2026
 SITE_URL = "https://vanessakreitchmann.com.br"
