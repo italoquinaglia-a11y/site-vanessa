@@ -291,11 +291,21 @@ HOME_BODY = f"""
 <script>
 // Leva as UTMs da página para a pré-avaliação
 (function(){{var q=location.search;if(!q)return;document.querySelectorAll('a[href^="/diagnostico"]').forEach(function(a){{a.href=a.getAttribute('href')+q}})}})();
-// Vídeo: começa sozinho e mudo (o celular só permite assim); botão liga o som
-(function(){{var v=document.getElementById('video'),ID='yCP5Tn0pbfE',so=false;function monta(mudo){{var u='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&mute='+(mudo?1:0)+'&loop=1&playlist='+ID+'&playsinline=1&controls='+(mudo?0:1)+'&rel=0&modestbranding=1';v.innerHTML='<iframe src="'+u+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo da Vanessa"></iframe>'+(mudo?'<button class="som" type="button">🔊 Ligar o som</button>':'');var b=v.querySelector('.som');if(b)b.onclick=function(){{monta(false);if(window.gtag)gtag('event','video_som')}}}}
-function inicia(){{if(so)return;so=true;monta(true)}}
-if(document.readyState==='complete')setTimeout(inicia,300);else window.addEventListener('load',function(){{setTimeout(inicia,300)}});
-v.querySelector('button').onclick=function(){{so=true;monta(false)}}}})();
+// Vídeo: a foto fica na tela até o vídeo realmente tocar (sem tela preta); começa mudo e o botão liga o som
+(function(){{var v=document.getElementById('video'),ID='yCP5Tn0pbfE',poster=v.querySelector('img'),play=v.querySelector('button');
+function monta(mudo){{var antigo=v.querySelector('iframe');if(antigo)antigo.remove();var b=v.querySelector('.som');if(b)b.remove();
+var f=document.createElement('iframe');f.title='Vídeo da Vanessa';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.style.opacity='0';f.style.transition='opacity .3s';
+f.src='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&mute='+(mudo?1:0)+'&loop=1&playlist='+ID+'&playsinline=1&controls='+(mudo?0:1)+'&rel=0&modestbranding=1&enablejsapi=1';
+v.appendChild(f);var tocando=false;
+function ouvir(e){{if(e.source!==f.contentWindow)return;var d=e.data;try{{if(typeof d==='string')d=JSON.parse(d)}}catch(x){{return}}
+var st=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(st===1&&!tocando){{tocando=true;f.style.opacity='1';if(play)play.style.display='none';if(poster)setTimeout(function(){{poster.style.visibility='hidden'}},350);
+if(mudo){{var s=document.createElement('button');s.className='som';s.type='button';s.textContent='🔊 Ligar o som';s.onclick=function(){{monta(false);if(window.gtag)gtag('event','video_som')}};v.appendChild(s)}}}}}}
+window.addEventListener('message',ouvir);
+f.onload=function(){{var n=0,t=setInterval(function(){{if(tocando||++n>30){{clearInterval(t);return}}try{{f.contentWindow.postMessage(JSON.stringify({{event:'listening',id:1,channel:'widget'}}),'*')}}catch(x){{}}}},300)}};
+if(!mudo){{f.style.opacity='1';if(play)play.style.display='none'}}}}
+if(play)play.onclick=function(){{monta(false)}};
+function inicia(){{monta(true)}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',inicia);else inicia()}})();
 </script>
 """
 

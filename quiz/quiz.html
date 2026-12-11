@@ -73,7 +73,7 @@ const VISITA=(()=>{try{return crypto.randomUUID()}catch(e){return ''}})();
 const telOk=t=>{const d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
 // Envia nome e WhatsApp (já com o aviso de uso visível). Falha em silêncio: o quiz nunca trava por causa disso.
 const FUNIL_URL=LEAD_URL.replace('/lead-site/','/funil-site/');
-function passo(e){try{fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,e})}).catch(()=>{})}catch(x){}}
+function passo(e,v){try{fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
   if(!VISITA||!A.tel||!A.nome)return;
   try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site'})}).catch(()=>{})}catch(e){}
@@ -124,20 +124,20 @@ function perfil(){
   await say("Qual a sua <b>categoria</b> hoje?");
   A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
-  passo("quiz_categoria");
+  passo("quiz_categoria",A.categoria);
   await say("Quantas vezes por semana você joga?");
   A.freq=await choose(["1x","2x","3x","4x ou mais"]);
-  passo("quiz_freq");
+  passo("quiz_freq",A.freq);
   await say("E torneio, você disputa?");
   A.torneio=await choose(["Sim, com frequência","De vez em quando","Não, jogo por diversão"]);
-  passo("quiz_torneio");
+  passo("quiz_torneio",A.torneio);
   await say("Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   if(A.dor!=="Não sinto nada")await say(`Hum, ${A.dor.toLowerCase()}… é o que eu mais escuto nas consultorias.`);
-  passo("quiz_dor");
+  passo("quiz_dor",A.dor);
   await say("O que mais te <b>incomoda</b> no seu jogo hoje?");
   A.incomoda=await choose(["Falta potência","Falta controle","Canso rápido","Ainda não tenho raquete","Nada específico"]);
-  passo("quiz_incomoda");
+  passo("quiz_incomoda",A.incomoda);
   if(A.incomoda!=="Ainda não tenho raquete"){await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");A.raquete=await ask("Ex.: Shark Predator, 360g")}else A.raquete="Ainda não tenho";
   passo("quiz_raquete");
   const P=perfil();

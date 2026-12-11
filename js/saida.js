@@ -23,8 +23,8 @@
     try { fetch(URL_LEAD, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(dados) }).catch(function () {}); } catch (e) {}
   }
   var FUNIL = URL_LEAD.replace('/lead-site/', '/funil-site/');
-  function passo(e) { try { fetch(FUNIL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: id, e: e }) }).catch(function () {}); } catch (x) {} }
-  function evento(motivo) { passo('saida_resposta'); try { if (window.gtag) gtag('event', 'exit_survey_answer', { motivo: motivo, pagina: location.pathname }); } catch (e) {} }
+  function passo(e, v) { try { fetch(FUNIL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(v ? { id: id, e: e, v: String(v).slice(0, 40) } : { id: id, e: e }) }).catch(function () {}); } catch (x) {} }
+  function evento(motivo) { passo('saida_resposta', motivo); try { if (window.gtag) gtag('event', 'exit_survey_answer', { motivo: motivo, pagina: location.pathname }); } catch (e) {} }
   function fechar() { var e = document.getElementById('vks'); if (e) e.remove(); marcar(); }
   function abrir(gatilho) {
     if (mostrada || document.getElementById('vks') || document.querySelector('dialog[open]')) return;
