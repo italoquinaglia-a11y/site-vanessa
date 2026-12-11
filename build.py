@@ -33,7 +33,9 @@ fbq('init','{pixel_id}');fbq('track','PageView');</script>
 
 GTM_NOSCRIPT = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PMSVCMT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 
-def page(title, desc, body, css="", pixel="905228488881016", robots=None, extra_head=""):
+def page(title, desc, body, css="", pixel="905228488881016", robots=None, extra_head="", saida=False):
+    if saida:
+        extra_head += '<script src="/js/saida.js" defer></script>'
     rob = f'<meta name="robots" content="{robots}">' if robots else ""
     return f"""<!doctype html>
 <html lang="pt-BR">
@@ -430,7 +432,7 @@ def write(rel, html):
 if __name__ == "__main__":
     write("index.html", page("Consultoria de Raquetes | Vanessa Kreitchmann",
         "Consultoria personalizada para escolha da raquete ideal de beach tennis. Análise técnica, acompanhamento completo e mais performance em quadra.",
-        HOME_BODY, HOME_CSS, extra_head=home_seo()))
+        HOME_BODY, HOME_CSS, extra_head=home_seo(), saida=True))
     write("grupo/index.html", page("Grupo do WhatsApp | Vanessa Kreitchmann", "Grupo do WhatsApp da Vanessa Kreitchmann.",
         GRUPO_BODY, GRUPO_CSS, pixel="1116193634600220", robots="noindex, nofollow"))
     write("pagamento-confirmado/index.html", page("Pagamento confirmado | Vanessa Kreitchmann", "Agende sua videochamada.",
@@ -442,7 +444,7 @@ if __name__ == "__main__":
         "Responda 5 perguntas rápidas e receba a sua pré-avaliação no WhatsApp.",
         chat, "", robots="noindex"))
     write("links/index.html", page("Vanessa Kreitchmann | Consultoria de raquetes de beach tennis", "Especialista em raquetes de beach tennis, com mais de 90 mil consultorias. Faça o teste da raquete ideal, agende sua consultoria pelo WhatsApp e veja os produtos que eu aprovo.",
-        LINKS_BODY, LINKS_CSS, extra_head=LINKS_HEAD))
+        LINKS_BODY, LINKS_CSS, extra_head=LINKS_HEAD, saida=True))
     quiz = (ROOT / "quiz" / "quiz.html").read_text(encoding="utf-8")
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
