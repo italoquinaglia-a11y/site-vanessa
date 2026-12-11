@@ -72,6 +72,8 @@ const LEAD_URL="https://central-gestao-teste.italoquinaglia.workers.dev/api/publ
 const VISITA=(()=>{try{return crypto.randomUUID()}catch(e){return ''}})();
 const telOk=t=>{const d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
 // Envia nome e WhatsApp (já com o aviso de uso visível). Falha em silêncio: o quiz nunca trava por causa disso.
+const FUNIL_URL=LEAD_URL.replace('/lead-site/','/funil-site/');
+function passo(e){try{fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
   if(!VISITA||!A.tel||!A.nome)return;
   try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site'})}).catch(()=>{})}catch(e){}
@@ -111,34 +113,44 @@ function perfil(){
   await say("E não, eu <b>não vendo raquete</b> 😉 Te ajudo a escolher a certa.");
   await say("Bora ver se a sua <b>combina com o seu jogo</b>? São poucas perguntas rapidinhas.");
   try{fbq('track','ViewContent',{content_name:'quiz_inicio'})}catch(e){}
+  passo("quiz_inicio");
   await say("Primeiro: como você se chama?");
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";
+  passo("quiz_nome");
   A.tel=await pedirWhats();
+  passo("quiz_whats");
   enviarContato('quiz');
   await say(`Prazer, ${A.nome}! Vamos lá.`);
   await say("Qual a sua <b>categoria</b> hoje?");
   A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
+  passo("quiz_categoria");
   await say("Quantas vezes por semana você joga?");
   A.freq=await choose(["1x","2x","3x","4x ou mais"]);
+  passo("quiz_freq");
   await say("E torneio, você disputa?");
   A.torneio=await choose(["Sim, com frequência","De vez em quando","Não, jogo por diversão"]);
+  passo("quiz_torneio");
   await say("Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   if(A.dor!=="Não sinto nada")await say(`Hum, ${A.dor.toLowerCase()}… é o que eu mais escuto nas consultorias.`);
+  passo("quiz_dor");
   await say("O que mais te <b>incomoda</b> no seu jogo hoje?");
   A.incomoda=await choose(["Falta potência","Falta controle","Canso rápido","Ainda não tenho raquete","Nada específico"]);
+  passo("quiz_incomoda");
   if(A.incomoda!=="Ainda não tenho raquete"){await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");A.raquete=await ask("Ex.: Shark Predator, 360g")}else A.raquete="Ainda não tenho";
+  passo("quiz_raquete");
   const P=perfil();
   track('Lead',{content_category:A.categoria,content_name:P.n});
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
   await say(`Prontinho, ${A.nome}! Seu perfil é:<br><b>🎾 ${P.n}</b>`);
   await say(P.p);
   await say("Na consultoria eu te digo <b>exatamente qual configuração é a certa pra você</b>.");
+  passo("quiz_preco");
   await say("Na Black, a consultoria sai de <s>R$ 390</s> por <b>R$ 312 no PIX</b> ou R$ 353 em 2x.");
   await say("Me chama no WhatsApp pra agendar. Suas respostas já vão junto 💛");
   const msg=`${V.saudacao()} Quero agendar minha consultoria para escolha da raquete ideal 🎾\nCondição Black: R$ 312 no PIX ou R$ 353 em 2x\n\nSou ${A.nome} e fiz o teste da raquete no seu site.\n• Meu perfil: ${P.n}\n• Categoria: ${A.categoria}\n• Jogo: ${A.freq} por semana\n• Torneios: ${A.torneio}\n• Desconforto: ${A.dor}\n• O que incomoda: ${A.incomoda}\n• Raquete: ${A.raquete}`;
   reply.innerHTML=`<a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">${WA_ICON}Agendar minha consultoria</a><div class="fine">Consultoria de equipamento. Não substitui avaliação médica.</div>`;
-  scroll();document.getElementById('wa').onclick=()=>{enviarContato('concluiu');track('Contact',{content_category:A.categoria,content_name:P.n});V.evento('contato_whatsapp',{pagina:'quiz'})};
+  scroll();document.getElementById('wa').onclick=()=>{passo('quiz_agendar');enviarContato('concluiu');track('Contact',{content_category:A.categoria,content_name:P.n});V.evento('contato_whatsapp',{pagina:'quiz'})};
 })();
 </script>

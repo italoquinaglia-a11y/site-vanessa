@@ -98,6 +98,7 @@ header .btn{padding:10px 16px;font-size:14px;white-space:nowrap}
 .hero .note{font-size:13px;color:#ffffff73;margin-top:14px}
 .hero .cta{margin-top:28px}
 .video{position:relative;width:100%;aspect-ratio:9/16;max-width:360px;margin:0 auto;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 60px #0008}
+.video .som{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;background:#000b;color:#fff;border:1px solid #fff5;border-radius:999px;padding:9px 16px;font:600 14px/1 inherit;cursor:pointer}
 .video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .video button{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--gold);border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 30px #0008}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px;max-width:560px}
@@ -136,7 +137,7 @@ details p{color:#ffffffb0;margin-top:10px}
 .final .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:30px 0}
 .final .strip img{border-radius:14px;aspect-ratio:9/14;object-fit:cover;width:100%}
 footer{padding:30px 0 90px;color:#ffffff66;font-size:13px;text-align:center;border-top:1px solid #ffffff10}
-@media(max-width:860px){.hero .grid,.two{grid-template-columns:1fr;gap:28px}.steps,.ben{grid-template-columns:1fr}.hero{padding-top:32px}.final .strip{grid-template-columns:repeat(3,1fr)}.final .strip img:nth-child(n+4){display:none}.gallery{grid-template-columns:1fr 1fr}.gallery img:nth-child(3){display:none}}
+@media(max-width:860px){.hero .video{order:-1;max-width:210px}.hero .grid,.two{grid-template-columns:1fr;gap:22px}.steps,.ben{grid-template-columns:1fr}.hero{padding-top:32px}.final .strip{grid-template-columns:repeat(3,1fr)}.final .strip img:nth-child(n+4){display:none}.gallery{grid-template-columns:1fr 1fr}.gallery img:nth-child(3){display:none}}
 """
 
 def li(items):
@@ -288,8 +289,11 @@ HOME_BODY = f"""
 <script>
 // Leva as UTMs da página para a pré-avaliação
 (function(){{var q=location.search;if(!q)return;document.querySelectorAll('a[href^="/diagnostico"]').forEach(function(a){{a.href=a.getAttribute('href')+q}})}})();
-// Vídeo: carrega o YouTube só ao clicar
-document.querySelector('#video button').onclick=function(){{var v=document.getElementById('video');v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/yCP5Tn0pbfE?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo da Vanessa"></iframe>'}};
+// Vídeo: começa sozinho e mudo (o celular só permite assim); botão liga o som
+(function(){{var v=document.getElementById('video'),ID='yCP5Tn0pbfE',so=false;function monta(mudo){{var u='https://www.youtube-nocookie.com/embed/'+ID+'?autoplay=1&mute='+(mudo?1:0)+'&loop=1&playlist='+ID+'&playsinline=1&controls='+(mudo?0:1)+'&rel=0&modestbranding=1';v.innerHTML='<iframe src="'+u+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Vídeo da Vanessa"></iframe>'+(mudo?'<button class="som" type="button">🔊 Ligar o som</button>':'');var b=v.querySelector('.som');if(b)b.onclick=function(){{monta(false);if(window.gtag)gtag('event','video_som')}}}}
+function inicia(){{if(so)return;so=true;monta(true)}}
+if(document.readyState==='complete')setTimeout(inicia,300);else window.addEventListener('load',function(){{setTimeout(inicia,300)}});
+v.querySelector('button').onclick=function(){{so=true;monta(false)}}}})();
 </script>
 """
 

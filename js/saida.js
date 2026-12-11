@@ -7,8 +7,9 @@
   var CHAVE = 'vk_saida', DIAS = 30, teste = /[?&]saida=1/.test(location.search), mostrada = false;
   function visto() { try { var t = +localStorage.getItem(CHAVE); return t && Date.now() - t < DIAS * 864e5; } catch (e) { return false; } }
   function marcar() { try { localStorage.setItem(CHAVE, String(Date.now())); } catch (e) {} }
-  if (!teste && visto()) return;
   var id = (function () { try { return crypto.randomUUID(); } catch (e) { return ''; } })();
+  if (id && !teste) { try { fetch(URL_LEAD.replace('/lead-site/', '/funil-site/'), { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: id, e: 'site_vista' }) }).catch(function () {}); } catch (e) {} }
+  if (!teste && visto()) return;
   var OPCOES = ['Ainda estou pesquisando', 'Não sei qual raquete é a ideal para mim', 'Achei o valor alto', 'Fiquei com dúvida sobre como funciona a consultoria', 'Vou decidir depois', 'Outro motivo'];
   var css = '#vks{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;font-family:Inter,system-ui,sans-serif}' +
     '#vks .f{background:#161616;color:#f5f5f5;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;box-shadow:0 -8px 30px rgba(0,0,0,.5)}' +
@@ -21,11 +22,13 @@
   function enviar(dados) {
     try { fetch(URL_LEAD, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(dados) }).catch(function () {}); } catch (e) {}
   }
-  function evento(motivo) { try { if (window.gtag) gtag('event', 'exit_survey_answer', { motivo: motivo, pagina: location.pathname }); } catch (e) {} }
+  var FUNIL = URL_LEAD.replace('/lead-site/', '/funil-site/');
+  function passo(e) { try { fetch(FUNIL, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ id: id, e: e }) }).catch(function () {}); } catch (x) {} }
+  function evento(motivo) { passo('saida_resposta'); try { if (window.gtag) gtag('event', 'exit_survey_answer', { motivo: motivo, pagina: location.pathname }); } catch (e) {} }
   function fechar() { var e = document.getElementById('vks'); if (e) e.remove(); marcar(); }
   function abrir(gatilho) {
     if (mostrada || document.getElementById('vks') || document.querySelector('dialog[open]')) return;
-    mostrada = true;
+    mostrada = true; passo('saida_aberta');
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var w = document.createElement('div'); w.id = 'vks'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
     w.innerHTML = '<div class="f" style="position:relative"><button class="x" aria-label="Fechar">×</button><h3>Antes de ir: o que faltou?</h3><p>Um toque e pronto. Sua resposta me ajuda a melhorar.</p><div id="vks-b"></div></div>';
@@ -51,6 +54,7 @@
       var n = document.getElementById('vks-n').value.trim(), t = document.getElementById('vks-t').value.trim(), c = document.getElementById('vks-c').checked;
       var d = t.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
       if (!n || !(d.length === 10 || d.length === 11) || !c) { document.getElementById('vks-g').textContent = 'Preencha nome, WhatsApp e marque a autorização'; return; }
+      passo('saida_contato');
       enviar({ id: id, etapa: 'saida', nome: n, tel: t, consentimento: true, origem: 'site', motivo: motivo });
       box.innerHTML = '<p style="color:#f5f5f5;font-size:15px">Pronto! Em instantes ela te chama no WhatsApp.</p><button class="sk" id="vks-f">Fechar</button>';
       document.getElementById('vks-f').onclick = fechar;
