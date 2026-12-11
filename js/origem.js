@@ -70,7 +70,26 @@
     return (d.length === 12 || d.length === 13) && d.indexOf('55') === 0 ? '+' + d : '';
   }
 
+  // Parâmetros brutos da chegada (anúncio, criativo, cliques): guardados por 30 dias e enviados junto com o contato,
+  // para o CRM mostrar de onde veio cada lead. Só vale a última chegada que trouxe algum parâmetro.
+  var RAW = 'vk_orig_raw', CAMPOS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'anuncio', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search), o = {}, tem = false;
+      CAMPOS.forEach(function (k) { var v = q.get(k === 'anuncio' ? 'ad_name' : k); if (v) { o[k] = v.slice(0, 100); tem = true; } });
+      if (tem) { o.t = Date.now(); localStorage.setItem(RAW, JSON.stringify(o)); }
+    } catch (e) {}
+  })();
+  function detalhe() {
+    try {
+      var o = JSON.parse(localStorage.getItem(RAW) || 'null');
+      if (!o || Date.now() - o.t > DIAS * 864e5) return {};
+      delete o.t; return o;
+    } catch (e) { return {}; }
+  }
+
   window.VK = {
+    detalhe: detalhe,
     origem: function () { return atual.nome || 'site'; },
     saudacao: function () { return 'Olá, vim pelo ' + (atual.nome || 'site') + '!'; },
     // true quando a pessoa chegou por anúncio do Google ou do YouTube

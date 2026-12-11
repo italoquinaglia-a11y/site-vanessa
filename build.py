@@ -33,6 +33,8 @@ fbq('init','{pixel_id}');fbq('track','PageView');</script>
 
 GTM_NOSCRIPT = '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5PMSVCMT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 
+PAG_SCRIPT = '''<script>(function(){try{var id=localStorage.getItem('vk_visita');if(!/^[0-9a-f-]{36}$/.test(id||''))return;fetch('https://central-gestao-teste.italoquinaglia.workers.dev/api/publico/funil-site/vanessa-kreitchmann',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:id,e:'pagamento_visto'})}).catch(function(){})}catch(e){}})();</script>'''
+
 def page(title, desc, body, css="", pixel="905228488881016", robots=None, extra_head="", saida=False):
     if saida:
         extra_head += '<script src="/js/saida.js" defer></script>'
@@ -452,7 +454,7 @@ if __name__ == "__main__":
     write("grupo/index.html", page("Grupo do WhatsApp | Vanessa Kreitchmann", "Grupo do WhatsApp da Vanessa Kreitchmann.",
         GRUPO_BODY, GRUPO_CSS, pixel="1116193634600220", robots="noindex, nofollow"))
     write("pagamento-confirmado/index.html", page("Pagamento confirmado | Vanessa Kreitchmann", "Agende sua videochamada.",
-        PAG_BODY, GRUPO_CSS, robots="noindex, nofollow"))
+        PAG_BODY + PAG_SCRIPT, GRUPO_CSS, robots="noindex, nofollow"))
     write("privacidade/index.html", page("Política de Privacidade | Vanessa Kreitchmann", "Como tratamos seus dados.", PRIV_BODY, PRIV_CSS))
     write("404.html", page("Vanessa Kreitchmann", "Consultoria de raquetes.", NF_BODY, GRUPO_CSS, robots="noindex"))
     chat = (ROOT / "diagnostico" / "chat.html").read_text(encoding="utf-8")

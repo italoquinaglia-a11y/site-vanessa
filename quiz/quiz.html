@@ -69,14 +69,14 @@ function askTel(ph){return new Promise(res=>{reply.innerHTML=`<div class="row"><
   const tx=document.getElementById('tx'),go=()=>{const v=tx.value.trim();if(!v)return;reply.innerHTML='';me(v);res(v)};
   document.getElementById('sd').onclick=go;tx.onkeydown=e=>{if(e.key==='Enter')go()};tx.focus({preventScroll:true});scroll();})}
 const LEAD_URL="https://central-gestao-teste.italoquinaglia.workers.dev/api/publico/lead-site/vanessa-kreitchmann";
-const VISITA=(()=>{try{return crypto.randomUUID()}catch(e){return ''}})();
+const VISITA=(()=>{try{const g=localStorage.getItem('vk_visita');if(/^[0-9a-f-]{36}$/.test(g||''))return g;const n=crypto.randomUUID();localStorage.setItem('vk_visita',n);return n}catch(e){try{return crypto.randomUUID()}catch(x){return ''}}})();
 const telOk=t=>{const d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
 // Envia nome e WhatsApp (já com o aviso de uso visível). Falha em silêncio: o quiz nunca trava por causa disso.
 const FUNIL_URL=LEAD_URL.replace('/lead-site/','/funil-site/');
 function passo(e,v){try{fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
   if(!VISITA||!A.tel||!A.nome)return;
-  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site'})}).catch(()=>{})}catch(e){}
+  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
   await say("E qual o seu <b>WhatsApp com DDD</b>? Se a gente se desencontrar aqui, eu te chamo por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre este teste. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");

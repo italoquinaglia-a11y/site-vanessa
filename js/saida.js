@@ -55,7 +55,7 @@
       var d = t.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
       if (!n || !(d.length === 10 || d.length === 11) || !c) { document.getElementById('vks-g').textContent = 'Preencha nome, WhatsApp e marque a autorização'; return; }
       passo('saida_contato');
-      enviar({ id: id, etapa: 'saida', nome: n, tel: t, consentimento: true, origem: 'site', motivo: motivo });
+      enviar({ id: id, etapa: 'saida', nome: n, tel: t, consentimento: true, origem: 'site', motivo: motivo, orig: (window.VK && window.VK.detalhe) ? window.VK.detalhe() : {} });
       box.innerHTML = '<p style="color:#f5f5f5;font-size:15px">Pronto! Em instantes ela te chama no WhatsApp.</p><button class="sk" id="vks-f">Fechar</button>';
       document.getElementById('vks-f').onclick = fechar;
       marcar();
