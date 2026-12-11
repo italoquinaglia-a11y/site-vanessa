@@ -98,6 +98,7 @@ header .btn{padding:10px 16px;font-size:14px;white-space:nowrap}
 .hero .note{font-size:13px;color:#ffffff73;margin-top:14px}
 .hero .cta{margin-top:28px}
 .video{position:relative;width:100%;aspect-ratio:9/16;max-width:360px;margin:0 auto;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 20px 60px #0008}
+.cta-mob{display:none}
 .video .som{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;background:#000b;color:#fff;border:1px solid #fff5;border-radius:999px;padding:9px 16px;font:600 14px/1 inherit;cursor:pointer}
 .video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
 .video button{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--gold);border:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 30px #0008}
@@ -137,7 +138,7 @@ details p{color:#ffffffb0;margin-top:10px}
 .final .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:30px 0}
 .final .strip img{border-radius:14px;aspect-ratio:9/14;object-fit:cover;width:100%}
 footer{padding:30px 0 90px;color:#ffffff66;font-size:13px;text-align:center;border-top:1px solid #ffffff10}
-@media(max-width:860px){.hero .video{order:-1;max-width:210px}.hero .grid,.two{grid-template-columns:1fr;gap:22px}.steps,.ben{grid-template-columns:1fr}.hero{padding-top:32px}.final .strip{grid-template-columns:repeat(3,1fr)}.final .strip img:nth-child(n+4){display:none}.gallery{grid-template-columns:1fr 1fr}.gallery img:nth-child(3){display:none}}
+@media(max-width:860px){.hero .video{order:-1;max-width:none;width:calc((100svh - 150px)*9/16);min-width:220px;max-width:100%}.hero .cta-mob{display:block;order:-1;text-align:center;margin-top:-10px}.hero .cta-mob .btn{width:100%;max-width:340px}.hero .grid,.two{grid-template-columns:1fr;gap:22px}.steps,.ben{grid-template-columns:1fr}.hero{padding-top:32px}.final .strip{grid-template-columns:repeat(3,1fr)}.final .strip img:nth-child(n+4){display:none}.gallery{grid-template-columns:1fr 1fr}.gallery img:nth-child(3){display:none}}
 """
 
 def li(items):
@@ -211,6 +212,7 @@ HOME_BODY = f"""
     <div class="stats"><div><b>80.000+</b><span>Consultorias realizadas</span></div><div><b>12+</b><span>Anos de experiência</span></div><div><b>50+</b><span>Marcas atendidas</span></div></div>
   </div>
   <div class="video" id="video"><img src="/img/vanessa-hero-2.jpg" alt="Vanessa Kreitchmann com raquetes de beach tennis" loading="eager"><button aria-label="Assistir vídeo"><svg width="30" height="30" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></button></div>
+  <div class="cta-mob"><a class="btn" href="/diagnostico/" data-cta="hero_video">Fazer pré-avaliação {ARROW}</a></div>
 </div></section>
 
 <section class="s alt"><div class="wrap two">
