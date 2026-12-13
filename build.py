@@ -79,12 +79,64 @@ img{max-width:100%;display:block}
 .wa-float svg{width:30px;height:30px}
 """
 
-WA_SVG = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>'
+# ---------------------------------------------------------------- CHAVE DO FUNIL (teste 13/12/2026)
+# "whatsapp" = botões da home e da bio levam DIRETO ao WhatsApp (sem quiz/pré-avaliação).
+# "quiz"     = versão anterior (botões levam à pré-avaliação /diagnostico/ e à bio ao /quiz/).
+# Para voltar ao que era antes: troque para "quiz" e rode `python3 build.py`
+# (ou use o backup: branch/tag backup-com-quiz-2026-12-13 no GitHub).
+# As páginas /quiz/ e /diagnostico/ continuam no ar nos dois modos (anúncios e ManyChat apontam para /quiz/).
+FUNIL = "whatsapp"
+
+WA_SVG_ANTIGO = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>'
+# Logo oficial do WhatsApp (glifo da marca, fonte: Simple Icons / marca WhatsApp), branco sobre o verde #25D366
+WA_SVG_OFICIAL = '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>'
+WA_SVG = WA_SVG_OFICIAL if FUNIL == "whatsapp" else WA_SVG_ANTIGO
+
+# Botão de WhatsApp direto (modo "whatsapp"): o href é refeito no navegador com a origem ("Olá, vim pelo Instagram!")
+WA_MSG_PADRAO = "Olá, vim pelo site! Quero agendar minha consultoria de raquete."
+def wa_href(msg=WA_MSG_PADRAO):
+    from urllib.parse import quote
+    return f"https://wa.me/{WA}?text=" + quote(msg, safe="")
+def cta(place, quiz_label, wa_label, href_quiz="/diagnostico/", arrow=True):
+    """Botão de chamada da home: quiz/pré-avaliação OU WhatsApp direto, conforme FUNIL."""
+    if FUNIL == "whatsapp":
+        return (f'<a class="btn btn-wa" href="{wa_href()}" target="_blank" rel="noopener" data-wa="1" data-cta="{place}">'
+                f'{WA_SVG.replace("<svg ", "<svg width=\"22\" height=\"22\" ")} {wa_label}</a>')
+    return f'<a class="btn" href="{href_quiz}" data-cta="{place}">{quiz_label}' + (f' {ARROW}' if arrow else '') + '</a>'
+
 ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 CHECK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8d94a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>'
 
+
+# Textos/blocos que mudam conforme a chave FUNIL (no modo "quiz" ficam IGUAIS ao site anterior)
+if FUNIL == "whatsapp":
+    NOTE_HERO = "Atendimento direto pelo WhatsApp • Consultoria individual e paga por videochamada • Investimento e horários informados na conversa"
+    NOTE_FINAL = "Consultoria individual e paga por videochamada • Investimento e horários informados no atendimento pelo WhatsApp • Atendimento com horários limitados por semana"
+    FAQ_INVEST_A = "O investimento e os horários disponíveis são informados no atendimento pelo WhatsApp."
+    FAQ_COMO_B = "Chame a Vanessa pelo WhatsApp: o investimento e os horários disponíveis são informados no atendimento."
+    FLOAT_BTN = f'<a class="wa-float" href="{wa_href()}" target="_blank" rel="noopener" aria-label="Falar com a Vanessa no WhatsApp" data-wa="1" data-cta="flutuante">{WA_SVG}</a>'
+    HOME_LINK_SCRIPT = """// Botões de WhatsApp: a mensagem leva a origem ("Olá, vim pelo Instagram!") e o clique é registrado (Meta, TikTok, Google Ads e GA4)
+(function(){var V=window.VK,WA='""" + WA + """';
+function msg(){return(V&&V.saudacao?V.saudacao():'Olá!')+' Quero agendar minha consultoria de raquete.'}
+function url(){return'https://wa.me/'+WA+'?text='+encodeURIComponent(msg())}
+document.querySelectorAll('a[data-wa]').forEach(function(a){a.href=url();
+a.addEventListener('click',function(){a.href=url();var b=a.getAttribute('data-cta')||'';
+try{fbq('track','Contact',{content_name:'home_'+b})}catch(e){}
+try{ttq.track('Contact')}catch(e){}
+try{if(V){if(V.leadGoogle)V.leadGoogle('');if(V.evento)V.evento('contato_whatsapp',{pagina:'home',botao:b})}}catch(e){}})})})();"""
+else:
+    NOTE_HERO = "Leva menos de 1 minuto • Investimento informado ao final da pré-avaliação • Horários pelo WhatsApp"
+    NOTE_FINAL = "Consultoria individual e paga por videochamada • Investimento informado ao final da pré-avaliação • Atendimento com horários limitados por semana"
+    FAQ_INVEST_A = "O investimento e os horários disponíveis são informados ao final da pré-avaliação e no WhatsApp."
+    FAQ_COMO_B = "Faça a pré-avaliação rápida: o investimento aparece no final e você continua pelo WhatsApp para ver os horários disponíveis."
+    FLOAT_BTN = f'<a class="wa-float" href="/diagnostico/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>'
+    HOME_LINK_SCRIPT = """// Leva as UTMs da página para a pré-avaliação
+(function(){var q=location.search;if(!q)return;document.querySelectorAll('a[href^="/diagnostico"]').forEach(function(a){a.href=a.getAttribute('href')+q})})();"""
+
 # ---------------------------------------------------------------- HOME
-HOME_CSS = """
+HOME_CSS = ("""
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{background:#1fb457}.btn-wa svg{flex:none}header .btn-wa svg{width:20px;height:20px}
+""" if FUNIL == "whatsapp" else "") + """
 header.top{position:sticky;top:0;z-index:30;background:#121212e6;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
@@ -148,13 +200,13 @@ def li(items):
 
 FAQ = [
  ("A Vanessa vende raquetes?","Não. A Vanessa oferece uma consultoria técnica e independente para ajudar você a escolher uma raquete mais adequada antes de comprar em uma loja."),
- ("A consultoria é gratuita?","Não. Trata-se de um atendimento profissional, individual e pago. O investimento e os horários disponíveis são informados ao final da pré-avaliação e no WhatsApp."),
+ ("A consultoria é gratuita?","Não. Trata-se de um atendimento profissional, individual e pago. " + FAQ_INVEST_A),
  ("Como funciona a consultoria?","O atendimento acontece por videochamada e dura entre 30 e 45 minutos. Durante a conversa, a Vanessa analisa seu nível, estilo de jogo, objetivos, dificuldades e preferências."),
  ("Preciso já ter algum modelo em mente?","Não. A consultoria é indicada tanto para quem já está comparando modelos quanto para quem ainda não sabe por onde começar."),
  ("A consultoria serve para iniciantes?","Sim. Ela pode ajudar quem está escolhendo a primeira raquete e também jogadores que querem trocar de modelo."),
  ("Receberei indicação de marcas e modelos?","Após analisar o seu perfil, a Vanessa poderá orientar características e modelos compatíveis com suas necessidades e faixa de investimento."),
  ("A consultoria substitui avaliação médica?","Não. A consultoria considera os desconfortos relatados para orientar a escolha da raquete, mas não substitui avaliação médica ou fisioterapêutica."),
- ("Como conheço o investimento e os horários?","Faça a pré-avaliação rápida: o investimento aparece no final e você continua pelo WhatsApp para ver os horários disponíveis."),
+ ("Como conheço o investimento e os horários?",FAQ_COMO_B),
 ]
 
 def home_seo():
@@ -201,7 +253,7 @@ def home_seo():
 HOME_BODY = f"""
 <header class="top"><div class="wrap">
   <div class="brand">Vanessa Kreitchmann<small>Consultoria personalizada de raquetes</small></div>
-  <a class="btn" href="/diagnostico/" data-cta="header">Pré-avaliação</a>
+  {cta("header","Pré-avaliação","WhatsApp",arrow=False)}
 </div></header>
 
 <section class="hero"><div class="wrap grid">
@@ -209,12 +261,12 @@ HOME_BODY = f"""
     <span class="pill">Especialista em raquetes de Beach Tennis</span>
     <h1>Escolha a raquete certa. <em>Jogue com mais conforto.</em> Evolua de verdade.</h1>
     <p class="lead"><b>Consultoria individual</b> por <b>videochamada com duração entre 30 e 45 minutos</b> para ajudar você a escolher uma raquete adequada ao seu nível, estilo de jogo e objetivos — antes de investir no modelo errado. A Vanessa não vende raquetes: a recomendação é técnica, personalizada e independente.</p>
-    <div class="cta"><a class="btn" href="/diagnostico/" data-cta="hero">Fazer pré-avaliação {ARROW}</a></div>
-    <p class="note">Leva menos de 1 minuto • Investimento informado ao final da pré-avaliação • Horários pelo WhatsApp</p>
+    <div class="cta">{cta("hero","Fazer pré-avaliação","Chamar no WhatsApp")}</div>
+    <p class="note">{NOTE_HERO}</p>
     <div class="stats"><div><b>80.000+</b><span>Consultorias realizadas</span></div><div><b>12+</b><span>Anos de experiência</span></div><div><b>50+</b><span>Marcas atendidas</span></div></div>
   </div>
   <div class="video" id="video"><img src="/img/vanessa-hero-2.jpg" alt="Vanessa Kreitchmann com raquetes de beach tennis" loading="eager"><button aria-label="Assistir vídeo"><svg width="30" height="30" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></button></div>
-  <div class="cta-mob"><a class="btn" href="/diagnostico/" data-cta="hero_video">Fazer pré-avaliação {ARROW}</a></div>
+  <div class="cta-mob">{cta("hero_video","Fazer pré-avaliação","Chamar no WhatsApp")}</div>
 </div></section>
 
 <section class="s alt"><div class="wrap two">
@@ -282,17 +334,16 @@ HOME_BODY = f"""
   <h2>Você pode continuar tentando acertar sozinho…</h2>
   <p class="body">Ou garantir agora a orientação de quem mais entende do assunto no Brasil.</p>
   <div class="strip">{''.join(f'<img src="/img/vanessa-social-{i}.jpg" alt="" loading="lazy">' for i in range(1,6))}</div>
-  <a class="btn" href="/diagnostico/" data-cta="final">Fazer minha pré-avaliação {ARROW}</a>
-  <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">Consultoria individual e paga por videochamada • Investimento informado ao final da pré-avaliação • Atendimento com horários limitados por semana</p>
+  {cta("final","Fazer minha pré-avaliação","Agendar minha consultoria no WhatsApp")}
+  <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">{NOTE_FINAL}</p>
 </div></section>
 
 <footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a> · <a href="/privacidade/">Política de privacidade</a></div></footer>
 
-<a class="wa-float" href="/diagnostico/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>
+{FLOAT_BTN}
 
 <script>
-// Leva as UTMs da página para a pré-avaliação
-(function(){{var q=location.search;if(!q)return;document.querySelectorAll('a[href^="/diagnostico"]').forEach(function(a){{a.href=a.getAttribute('href')+q}})}})();
+{HOME_LINK_SCRIPT}
 // Vídeo: a foto fica na tela até o vídeo realmente tocar (sem tela preta); começa mudo e o botão liga o som
 (function(){{var v=document.getElementById('video'),ID='yCP5Tn0pbfE',poster=v.querySelector('img'),play=v.querySelector('button');
 function monta(mudo){{var antigo=v.querySelector('iframe');if(antigo)antigo.remove();var b=v.querySelector('.som');if(b)b.remove();
@@ -436,6 +487,18 @@ LINKS_BODY = """
 })();
 </script>
 """
+
+if FUNIL == "whatsapp":
+    # Bio: sem o botão do quiz; o WhatsApp vira o primeiro botão, com a logo oficial e registro de conversão do Google
+    _quiz_btn = '  <a class="b pri" href="/quiz/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>\n'
+    assert _quiz_btn in LINKS_BODY
+    LINKS_BODY = LINKS_BODY.replace(_quiz_btn, "")
+    _wa_txt = 'data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>'
+    assert _wa_txt in LINKS_BODY
+    LINKS_BODY = LINKS_BODY.replace(_wa_txt, 'data-ev="whatsapp" style="display:flex;flex-direction:row;align-items:center;justify-content:center;gap:10px">' + WA_SVG_OFICIAL.replace("<svg ", '<svg width="24" height="24" style="flex:none" ') + '<span>Agendar minha consultoria no WhatsApp</span></a>')
+    _ev = "try{ if(ev==='whatsapp') fbq('track','Contact'); }catch(e){}"
+    assert _ev in LINKS_BODY
+    LINKS_BODY = LINKS_BODY.replace(_ev, _ev + "\n      try{ if(ev==='whatsapp'&&window.VK&&VK.leadGoogle) VK.leadGoogle(''); }catch(e){}")
 
 LINKS_HEAD = """<link rel="canonical" href="https://vanessakreitchmann.com.br/links/">
 <meta property="og:url" content="https://vanessakreitchmann.com.br/links/"><meta property="og:site_name" content="Vanessa Kreitchmann"><meta property="og:locale" content="pt_BR">
