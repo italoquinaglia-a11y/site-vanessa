@@ -121,7 +121,7 @@ const FUNIL_URL=LEAD_URL.replace('/lead-site/','/funil-site/');
 function passo(e,v){try{fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
   if(!VISITA||!A.tel||!A.nome)return;
-  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
+  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site'})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
   await say("E qual o seu <b>WhatsApp com DDD</b>? Se a gente se desencontrar aqui, eu te chamo por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre este teste. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
