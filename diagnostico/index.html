@@ -109,13 +109,13 @@ const VAR=(()=>{try{let v=localStorage.getItem('vk_diag_var');if(v!=='A'&&v!=='B
 const telOk=t=>{const d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
 function passo(e,v){try{if(/^quiz_(inicio|whats|agendar)$/.test(e)){fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,e:'diag_'+VAR.toLowerCase()+'_'+e.slice(5)})}).catch(()=>{})}fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
-  if(!VISITA||!A.tel||!A.nome)return;
-  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
+  if(!VISITA||!A.tel)return;
+  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome||'Atleta',tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
-  await say("E qual o seu <b>WhatsApp com DDD</b>? Se a gente se desencontrar aqui, eu posso te chamar por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
+  await say("Antes de começar: qual o seu <b>WhatsApp com DDD</b>? Eu vou te mandar o resultado da sua pré-avaliação por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
-  if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD?");t=await askTel("(11) 99999-9999");}
+  if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD? É por lá que eu te mando o resultado.");t=await askTel("(11) 99999-9999");}
   return telOk(t)?t:'';
 }
 const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='Contact'?'Contact':'SubmitForm')}catch(e){}};
@@ -123,13 +123,13 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
 (async()=>{
   await wait(400);
   await say("Oi! Aqui é a Vanessa 👋🎾");
-  await say(VAR==="B"?"Com poucas perguntinhas eu já consigo ter uma primeira ideia de qual raquete faz sentido pro teu jogo (ou se a atual está te ajudando ou atrapalhando). Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Com poucas perguntinhas rápidas eu já consigo ter uma primeira ideia de qual raquete faz sentido pro teu jogo (ou se a atual está te ajudando ou atrapalhando).");
+  await say("Com poucas perguntinhas eu já consigo ter uma primeira ideia de qual raquete faz sentido pro teu jogo (ou se a atual está te ajudando ou atrapalhando). Aviso já: a pré-avaliação é por aqui, mas a consultoria completa com a Vanessa é paga. As perguntas servem pra eu entender o teu caso.");
   passo("quiz_inicio");
-  await say("Primeiro: como você se chama?");
+  A.tel=await pedirWhats();
+  if(A.tel){passo("quiz_whats");enviarContato('diagnostico');}
+  await say(A.tel?"Anotado! 💛 Agora me conta: como você se chama?":"Sem problema. Como você se chama?");
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";if(A.nome==="Não sei")A.nome="Atleta";
   passo("quiz_nome");
-  A.tel=await pedirWhats();
-  if(A.tel)passo("quiz_whats");
   enviarContato('diagnostico');
   await say(`Prazer, ${A.nome}! Vamos lá.`);
   await say("Qual a tua <b>categoria</b> hoje?");
