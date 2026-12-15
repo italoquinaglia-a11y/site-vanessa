@@ -26,6 +26,7 @@ fbq('init','905228488881016');fbq('track','PageView');</script>
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5PMSVCMT');</script>
 
 
+<script src="/js/saida.js" defer></script>
 <style>
 :root{--gold:#e8d94a;--gold-d:#d1c12a;--dark:#121212;--card:#1c1c1c;--muted:#262626;--wa:#25d366}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -116,6 +117,7 @@ async function pedirWhats(){
   await say((VAR==="A"?"Antes de começar: qual o seu <b>WhatsApp com DDD</b>? Eu vou te mandar o resultado da sua pré-avaliação por lá 😉":"Me passa seu <b>WhatsApp</b> que eu te envio o resultado por lá 😉")+"<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
   if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD? É por lá que eu te mando o resultado.");t=await askTel("(11) 99999-9999");}
+  if(telOk(t)){try{sessionStorage.setItem('vk_tel',t)}catch(e){}}
   return telOk(t)?t:'';
 }
 const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='Contact'?'Contact':'SubmitForm')}catch(e){}};

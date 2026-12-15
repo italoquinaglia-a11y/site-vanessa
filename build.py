@@ -460,10 +460,10 @@ if __name__ == "__main__":
     chat = (ROOT / "diagnostico" / "chat.html").read_text(encoding="utf-8")
     write("diagnostico/index.html", page("Pré-avaliação da sua raquete | Vanessa Kreitchmann",
         "Responda 5 perguntas rápidas e receba a sua pré-avaliação no WhatsApp.",
-        chat, "", robots="noindex"))
+        chat, "", robots="noindex", saida=True))
     write("links/index.html", page("Vanessa Kreitchmann | Consultoria de raquetes de beach tennis", "Especialista em raquetes de beach tennis, com mais de 90 mil consultorias. Faça o teste da raquete ideal, agende sua consultoria pelo WhatsApp e veja os produtos que eu aprovo.",
         LINKS_BODY, LINKS_CSS, extra_head=LINKS_HEAD, saida=True))
     quiz = (ROOT / "quiz" / "quiz.html").read_text(encoding="utf-8")
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
-        quiz, "", robots="noindex"))
+        quiz, "", robots="noindex", saida=True))

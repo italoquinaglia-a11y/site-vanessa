@@ -1,4 +1,4 @@
-/* Pesquisa de saída (Vanessa Kreitchmann): sem desconto, 1 vez a cada 30 dias, nunca no quiz.
+/* Pesquisa de saída (Vanessa Kreitchmann): sem desconto, 1 vez a cada 30 dias, em todas as páginas de captação (home, bio, quiz e pré-avaliação).
  * Aparece quando a pessoa vai sair (mouse sai pelo topo no computador; no celular, rolagem rápida para cima
  * ou 40 s parada). Teste: abra qualquer página com ?saida=1. Nome e WhatsApp são opcionais e só seguem com
  * o consentimento marcado. Falhas de envio nunca aparecem para a pessoa. */
@@ -44,6 +44,7 @@
       '<input type="text" id="vks-n" placeholder="Seu nome" maxlength="60" autocomplete="given-name"><input type="tel" id="vks-t" placeholder="WhatsApp com DDD" maxlength="20" autocomplete="tel">' +
       '<label><input type="checkbox" id="vks-c"><span>Autorizo a Vanessa Kreitchmann a me chamar no WhatsApp sobre esta dúvida. <a href="/privacidade/" target="_blank" style="color:inherit">Privacidade</a></span></label>' +
       '<button class="go" id="vks-g">Quero ajuda</button><button class="sk" id="vks-s">Agora não</button>';
+    try { var pt = sessionStorage.getItem('vk_tel'); if (pt) document.getElementById('vks-t').value = pt; } catch (e) {}
     document.getElementById('vks-s').onclick = fechar;
     document.getElementById('vks-g').onclick = function () {
       var n = document.getElementById('vks-n').value.trim(), t = document.getElementById('vks-t').value.trim(), c = document.getElementById('vks-c').checked;
