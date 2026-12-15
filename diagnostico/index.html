@@ -113,7 +113,7 @@ function enviarContato(etapa){
   try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome||'Atleta',tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
-  await say("Antes de começar: qual o seu <b>WhatsApp com DDD</b>? Eu vou te mandar o resultado da sua pré-avaliação por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
+  await say((VAR==="A"?"Antes de começar: qual o seu <b>WhatsApp com DDD</b>? Eu vou te mandar o resultado da sua pré-avaliação por lá 😉":"Me passa seu <b>WhatsApp</b> que eu te envio o resultado por lá 😉")+"<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
   if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD? É por lá que eu te mando o resultado.");t=await askTel("(11) 99999-9999");}
   return telOk(t)?t:'';
@@ -125,18 +125,19 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
   await say("Oi! Aqui é a Vanessa 👋🎾");
   await say("Com poucas perguntinhas eu já consigo ter uma primeira ideia de qual raquete faz sentido pro teu jogo (ou se a atual está te ajudando ou atrapalhando). Aviso já: a pré-avaliação é por aqui, mas a consultoria completa com a Vanessa é paga. As perguntas servem pra eu entender o teu caso.");
   passo("quiz_inicio");
-  A.tel=await pedirWhats();
+  if(VAR==="A"){A.tel=await pedirWhats();
   if(A.tel){passo("quiz_whats");enviarContato('diagnostico');}
-  await say(A.tel?"Anotado! 💛 Agora me conta: como você se chama?":"Sem problema. Como você se chama?");
+  await say(A.tel?"Anotado! 💛 Agora me conta: como você se chama?":"Sem problema. Como você se chama?");}
+  else{await say("Primeiro: como você se chama?");A.tel='';}
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";if(A.nome==="Não sei")A.nome="Atleta";
   passo("quiz_nome");
-  enviarContato('diagnostico');
+  if(VAR==="A")enviarContato('diagnostico');
   await say(`Prazer, ${A.nome}! Vamos lá.`);
   await say("Qual a tua <b>categoria</b> hoje?");
   A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
-  if(VAR==="A"){await say("E quantas vezes por semana você joga?");
-  A.freq=await choose(["1x","2x","3x","4x ou mais"]);}else{A.freq="não perguntado"}
+  await say("E quantas vezes por semana você joga?");
+  A.freq=await choose(["1x","2x","3x","4x ou mais"]);
   await say("Você já tem uma <b>raquete</b> sua?");
   A.tem=await choose(["Sim, uso uma","Tenho uma simples ou emprestada","Ainda não tenho"]);
   const semRaquete=A.tem==="Ainda não tenho";
@@ -149,7 +150,8 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
   if(semRaquete){A.raquete="ainda não tem";}
   else{await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");
   A.raquete=await ask("Ex.: Shark Predator, 360g");}
-  track('Lead',{content_category:A.categoria,content_name:A.dor});
+  if(VAR==='B'){await say(`Pronto, ${A.nome}! Pra eu te mandar o resultado da pré-avaliação, qual o seu <b>WhatsApp com DDD</b>?`);A.tel=await pedirWhats();if(A.tel){passo('quiz_whats');enviarContato('diagnostico');}}
+  track('Lead',{content_category:A.categoria});
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
   const comp=["C","D"].includes(A.categoria), ini=A.categoria==="Iniciante";
   await say(semRaquete
@@ -181,7 +183,7 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
     A.opcao = await choose(opcoes(preco));
   }
   await say(A.opcao.startsWith("Quero")?"Claro! Me chama no WhatsApp que eu te explico tudo 💛":"Perfeito! Me chama no WhatsApp que eu já recebo tuas respostas e te passo os horários e os próximos passos 💛");
-  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete:\n• Categoria: ${A.categoria}\n${VAR==='A'?`• Jogo: ${A.freq} por semana\n`:''}• Desconforto: ${A.dor}\n• Tem raquete: ${A.tem}\n• Raquete: ${A.raquete}\n• Interesse: ${A.opcao}`;
+  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete:\n• Categoria: ${A.categoria}\n• Jogo: ${A.freq} por semana\n• Desconforto: ${A.dor}\n• Tem raquete: ${A.tem}\n• Raquete: ${A.raquete}\n• Interesse: ${A.opcao}`;
   reply.innerHTML=`<a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">${WA_ICON}Continuar no WhatsApp</a><div class="fine">Consultoria de equipamento. Não substitui avaliação médica.</div>`;
   document.getElementById('wa').onclick=()=>{passo('quiz_agendar');enviarContato('concluiu');track('Contact',{content_category:A.categoria,content_name:A.opcao});V.evento('contato_whatsapp',{pagina:'diagnostico'})};
 })();
