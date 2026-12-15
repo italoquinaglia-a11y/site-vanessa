@@ -52,19 +52,19 @@ body{background:#000;display:flex;justify-content:center}
 h1{font-size:21px;text-align:center;padding:16px 18px 12px}
 h1 em{font-style:normal;color:var(--gold)}
 #vwrap{position:relative;margin:0 auto;width:min(56vw,230px);aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;transition:height .25s,opacity .25s}
-#vwrap.min{height:0;aspect-ratio:auto;opacity:0;margin-top:0;pointer-events:none}
+#vwrap.min{position:fixed;top:56px;right:10px;width:76px;z-index:7;border:2px solid var(--gold);box-shadow:0 4px 14px #000a;margin:0}
+#vwrap.min #tap{display:none!important}
 #player,#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #tap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:22px;background:linear-gradient(transparent 55%,#000b);border:0;color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
 #tap span{background:var(--gold);color:#121212;border-radius:22px;padding:10px 16px}
 #pbar{height:4px;background:#2a2a2a;width:min(56vw,230px);margin:8px auto 0;border-radius:3px;overflow:hidden}
 #pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s linear}
 #vwrap.min+#pbar{display:none}
+h1.min{display:none}
 #rever{display:none;position:sticky;top:0;z-index:5;width:100%;background:#1c1c1c;border:0;border-bottom:1px solid #262626;color:#fff;font:600 13.5px Inter,sans-serif;padding:11px;text-align:center;cursor:pointer}
 #rever.on{display:block}
-#iniciar{display:none;margin:18px auto 0;width:calc(100% - 36px)}
-#iniciar.on{display:flex;animation:in .3s ease-out}
-#quiz{display:none;padding:14px 18px 0}
-#quiz.on{display:block}
+#quiz{padding:16px 18px 0}
+#quiz.mini{padding-right:100px}
 .prog{height:6px;background:#262626;border-radius:4px;overflow:hidden;margin-bottom:14px}
 .prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
 .q{font-family:Montserrat,sans-serif;font-weight:700;font-size:18px;margin-bottom:12px}
@@ -80,12 +80,10 @@ h1 em{font-style:normal;color:var(--gold)}
 </style>
 <div class="app">
   <div class="top"><div><b>VANESSA KREITCHMANN</b><small>Consultoria personalizada de raquetes</small></div></div>
-  <button id="rever" type="button">▶ Rever o vídeo da Vanessa</button>
   <h1 id="hl"></h1>
   <div id="vwrap"><div id="player"></div><button id="tap" type="button"><span>👆 Toque para ouvir</span></button></div>
   <div id="pbar"><i></i></div>
-  <button id="iniciar" class="btn" type="button">Fazer minha pré-avaliação →</button>
-  <div id="quiz"><div class="prog"><i></i></div><div id="qa"></div></div>
+  <div id="quiz"><div class="fine" style="text-align:center;margin:0 0 8px">Responda enquanto assiste. Leva 1 minuto.</div><div class="prog"><i></i></div><div id="qa"></div></div>
 </div>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -104,7 +102,6 @@ passo('vsl_vista',h);
 var A={},$=function(i){return document.getElementById(i)};
 // ---- vídeo ----
 var yt=null,jaTocou=false,usuario=false,marcos={25:0,50:0,75:0},btnOn=false,vwrap=$('vwrap');
-function mostraBotao(){if(btnOn)return;btnOn=true;$('iniciar').classList.add('on');passo('vsl_botao_visto',h)}
 window.onYouTubeIframeAPIReady=function(){
   yt=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:VID,playerVars:{autoplay:1,mute:1,controls:1,playsinline:1,rel:0,modestbranding:1,fs:0,iv_load_policy:3},
     events:{onReady:function(e){try{e.target.mute();e.target.playVideo()}catch(x){}},
@@ -112,19 +109,18 @@ window.onYouTubeIframeAPIReady=function(){
   setInterval(function(){try{if(!yt||yt.getPlayerState()!==1)return;var t=yt.getCurrentTime(),d=yt.getDuration();if(!d)return;var f=t/d;
     $('pbar').firstChild.style.width=(Math.min(1,Math.pow(f,.8))*100)+'%';   // barra leve: acompanha o vídeo, sem mostrar tempo restante
     [25,50,75].forEach(function(p){if(f*100>=p&&!marcos[p]){marcos[p]=1;passo('vsl_v'+p,h);fb('VideoProgress',{percent:p})}});
-    if(t>=BTN_SEG)mostraBotao()}catch(x){}},500);
+    }catch(x){}},500);
 };
-setTimeout(mostraBotao,BTN_ESPERA);   // quem não assiste também vê o botão
+q1();
 $('tap').onclick=function(){usuario=true;this.style.display='none';try{yt.unMute();yt.seekTo(0,true);yt.playVideo()}catch(x){}passo('vsl_toque',h)};
-function recolhe(){vwrap.classList.add('min');$('rever').classList.add('on');try{yt.pauseVideo()}catch(x){}}
-$('rever').onclick=function(){vwrap.classList.remove('min');this.classList.remove('on');window.scrollTo({top:0,behavior:'smooth'});try{yt.playVideo()}catch(x){};passo('vsl_rever')};
+var iniciou=false;function recolhe(){if(iniciou)return;iniciou=true;passo('vsl_inicio',h);fb('ViewContent',{content_name:'vsl_quiz_inicio'});vwrap.classList.add('min');$('quiz').classList.add('mini');$('pbar').style.display='none'}
+vwrap.onclick=function(){if(vwrap.classList.contains('min')){usuario=true;try{yt.unMute();yt.playVideo()}catch(x){}passo('vsl_toque',h)}};
 // ---- quiz ----
 var telOk=function(t){var d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
 function prog(n){document.querySelector('.prog i').style.width=n+'%'}
 function opcoes(titulo,lista,fn,pct){prog(pct);$('qa').innerHTML='<div class="q"></div><div class="opts"></div>';$('qa').firstChild.textContent=titulo;
   lista.forEach(function(o){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=o;b.onclick=function(){fn(o)};$('qa').lastChild.appendChild(b)});}
-$('iniciar').onclick=function(){passo('vsl_inicio',h);fb('ViewContent',{content_name:'vsl_quiz_inicio'});this.classList.remove('on');this.style.display='none';recolhe();$('quiz').classList.add('on');q1()};
-function q1(){opcoes('Qual é o seu nível no beach tennis?',['Iniciante','D','C','B','A / Pro'],function(o){A.nivel=o;passo('vsl_nivel',o);q2()},10)}
+function q1(){opcoes('Qual é o seu nível no beach tennis?',['Iniciante','D','C','B','A / Pro'],function(o){recolhe();A.nivel=o;passo('vsl_nivel',o);q2()},10)}
 function q2(){opcoes('Você já tem raquete?',['Já tenho','Ainda não tenho'],function(o){A.raquete=o;passo('vsl_raquete',o);q3()},40)}
 function q3(){opcoes('O que você mais busca em uma raquete?',['Potência','Controle','Conforto','Equilíbrio'],function(o){A.busca=o;passo('vsl_busca',o);q4()},70)}
 function q4(){prog(90);$('qa').innerHTML='<div class="q">Qual o seu WhatsApp, com DDD?</div><input class="fld" id="tel" type="tel" inputmode="tel" placeholder="(11) 99999-9999" maxlength="20" autocomplete="tel"><input class="fld" id="nm" type="text" placeholder="Seu nome (opcional)" maxlength="60" autocomplete="given-name"><div class="fine">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre este teste. <a href="/privacidade/" target="_blank" rel="noopener">Política de privacidade</a></div><button class="btn" id="ok" type="button" style="width:100%">Ver meu resultado →</button><div class="fine" id="er" style="color:#f88"></div>';
@@ -139,7 +135,7 @@ function perfil(){
     Conforto:['Jogo pedindo mais conforto','Peso e rigidez mudam o impacto a cada batida. Às vezes nem precisa trocar de raquete: um ajuste já resolve.'],
     Equilíbrio:['Jogo pedindo equilíbrio','Potência e controle precisam andar juntos. Com peso, balance e EVA alinhados ao seu estilo, o jogo rende mais.']};
   var x=m[A.busca]||m.Equilíbrio;return {n:x[0],p:x[1]}}
-function fim(){var P=perfil();prog(100);
+function fim(){var P=perfil();prog(100);$('quiz').classList.remove('mini');
   try{fbq('track','Lead',{content_category:A.nivel,content_name:P.n})}catch(e){}
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:'vsl'});
   var msg=V.saudacao()+' Quero agendar minha consultoria para escolha da raquete ideal 🎾\nCondição Black: R$ 312 no PIX ou R$ 353 em 2x\n\nSou '+A.nome+' e fiz o teste no seu site.\n• Perfil: '+P.n+'\n• Nível: '+A.nivel+'\n• Raquete: '+A.raquete+'\n• O que busco: '+A.busca;

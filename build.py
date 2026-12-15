@@ -201,7 +201,7 @@ def home_seo():
 HOME_BODY = f"""
 <header class="top"><div class="wrap">
   <div class="brand">Vanessa Kreitchmann<small>Consultoria personalizada de raquetes</small></div>
-  <a class="btn" href="/diagnostico/" data-cta="header">Pré-avaliação</a>
+  <a class="btn" href="/start/" data-cta="header">Pré-avaliação</a>
 </div></header>
 
 <section class="hero"><div class="wrap grid">
@@ -209,12 +209,12 @@ HOME_BODY = f"""
     <span class="pill">Especialista em raquetes de Beach Tennis</span>
     <h1>Escolha a raquete certa. <em>Jogue com mais conforto.</em> Evolua de verdade.</h1>
     <p class="lead"><b>Consultoria individual</b> por <b>videochamada com duração entre 30 e 45 minutos</b> para ajudar você a escolher uma raquete adequada ao seu nível, estilo de jogo e objetivos — antes de investir no modelo errado. A Vanessa não vende raquetes: a recomendação é técnica, personalizada e independente.</p>
-    <div class="cta"><a class="btn" href="/diagnostico/" data-cta="hero">Fazer pré-avaliação {ARROW}</a></div>
+    <div class="cta"><a class="btn" href="/start/" data-cta="hero">Fazer pré-avaliação {ARROW}</a></div>
     <p class="note">Leva menos de 1 minuto • Investimento informado ao final da pré-avaliação • Horários pelo WhatsApp</p>
     <div class="stats"><div><b>80.000+</b><span>Consultorias realizadas</span></div><div><b>12+</b><span>Anos de experiência</span></div><div><b>50+</b><span>Marcas atendidas</span></div></div>
   </div>
   <div class="video" id="video"><img src="/img/vanessa-hero-2.jpg" alt="Vanessa Kreitchmann com raquetes de beach tennis" loading="eager"><button aria-label="Assistir vídeo"><svg width="30" height="30" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></button></div>
-  <div class="cta-mob"><a class="btn" href="/diagnostico/" data-cta="hero_video">Fazer pré-avaliação {ARROW}</a></div>
+  <div class="cta-mob"><a class="btn" href="/start/" data-cta="hero_video">Fazer pré-avaliação {ARROW}</a></div>
 </div></section>
 
 <section class="s alt"><div class="wrap two">
@@ -282,13 +282,13 @@ HOME_BODY = f"""
   <h2>Você pode continuar tentando acertar sozinho…</h2>
   <p class="body">Ou garantir agora a orientação de quem mais entende do assunto no Brasil.</p>
   <div class="strip">{''.join(f'<img src="/img/vanessa-social-{i}.jpg" alt="" loading="lazy">' for i in range(1,6))}</div>
-  <a class="btn" href="/diagnostico/" data-cta="final">Fazer minha pré-avaliação {ARROW}</a>
+  <a class="btn" href="/start/" data-cta="final">Fazer minha pré-avaliação {ARROW}</a>
   <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">Consultoria individual e paga por videochamada • Investimento informado ao final da pré-avaliação • Atendimento com horários limitados por semana</p>
 </div></section>
 
 <footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a> · <a href="/privacidade/">Política de privacidade</a></div></footer>
 
-<a class="wa-float" href="/diagnostico/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>
+<a class="wa-float" href="/start/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>
 
 <script>
 // Leva as UTMs da página para a pré-avaliação
