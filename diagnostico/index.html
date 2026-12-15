@@ -105,8 +105,9 @@ function askTel(ph){return new Promise(res=>{reply.innerHTML=`<div class="row"><
 const LEAD_URL="https://central-gestao-teste.italoquinaglia.workers.dev/api/publico/lead-site/vanessa-kreitchmann";
 const FUNIL_URL=LEAD_URL.replace('/lead-site/','/funil-site/');
 const VISITA=(()=>{try{const g=localStorage.getItem('vk_visita');if(/^[0-9a-f-]{36}$/.test(g||''))return g;const n=crypto.randomUUID();localStorage.setItem('vk_visita',n);return n}catch(e){try{return crypto.randomUUID()}catch(x){return ''}}})();
+const VAR=(()=>{try{let v=localStorage.getItem('vk_diag_var');if(v!=='A'&&v!=='B'){v=Math.random()<.5?'A':'B';localStorage.setItem('vk_diag_var',v)}return v}catch(e){return Math.random()<.5?'A':'B'}})();
 const telOk=t=>{const d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
-function passo(e,v){try{fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
+function passo(e,v){try{if(/^quiz_(inicio|whats|agendar)$/.test(e)){fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,e:'diag_'+VAR.toLowerCase()+'_'+e.slice(5)})}).catch(()=>{})}fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
   if(!VISITA||!A.tel||!A.nome)return;
   try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
@@ -122,7 +123,7 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
 (async()=>{
   await wait(400);
   await say("Oi! Aqui é a Vanessa 👋🎾");
-  await say("Em 5 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
+  await say(VAR==="B"?"Em 3 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 5 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
   passo("quiz_inicio");
   await say("Primeiro: como você se chama?");
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";
@@ -134,8 +135,8 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
   await say("Qual a tua <b>categoria</b> hoje?");
   A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
-  await say("E quantas vezes por semana você joga?");
-  A.freq=await choose(["1x","2x","3x","4x ou mais"]);
+  if(VAR==="A"){await say("E quantas vezes por semana você joga?");
+  A.freq=await choose(["1x","2x","3x","4x ou mais"]);}else{A.freq="não perguntado"}
   await say("Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   const dor=A.dor!=="Não sinto nada";
@@ -170,7 +171,7 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
     A.opcao = await choose(opcoes(preco));
   }
   await say(A.opcao.startsWith("Quero")?"Claro! Me chama no WhatsApp que eu te explico tudo 💛":"Perfeito! Me chama no WhatsApp que eu já recebo tuas respostas e te passo os horários e os próximos passos 💛");
-  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete:\n• Categoria: ${A.categoria}\n• Jogo: ${A.freq} por semana\n• Desconforto: ${A.dor}\n• Raquete: ${A.raquete}\n• Interesse: ${A.opcao}`;
+  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete:\n• Categoria: ${A.categoria}\n${VAR==='A'?`• Jogo: ${A.freq} por semana\n`:''}• Desconforto: ${A.dor}\n• Raquete: ${A.raquete}\n• Interesse: ${A.opcao}`;
   reply.innerHTML=`<a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">${WA_ICON}Continuar no WhatsApp</a><div class="fine">Consultoria de equipamento. Não substitui avaliação médica.</div>`;
   document.getElementById('wa').onclick=()=>{passo('quiz_agendar');enviarContato('concluiu');track('Contact',{content_category:A.categoria,content_name:A.opcao});V.evento('contato_whatsapp',{pagina:'diagnostico'})};
 })();
