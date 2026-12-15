@@ -68,7 +68,7 @@ function enviarContato(etapa){
   try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
-  await say("E qual o seu <b>WhatsApp com DDD</b>? Se a gente se desencontrar aqui, eu te chamo por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
+  await say("E qual o seu <b>WhatsApp com DDD</b>? Se a gente se desencontrar aqui, eu posso te chamar por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
   if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD?");t=await askTel("(11) 99999-9999");}
   return telOk(t)?t:'';
@@ -78,13 +78,13 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
 (async()=>{
   await wait(400);
   await say("Oi! Aqui é a Vanessa 👋🎾");
-  await say(VAR==="B"?"Em 3 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 5 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
+  await say(VAR==="B"?"Em 3 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 4 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
   passo("quiz_inicio");
   await say("Primeiro: como você se chama?");
-  A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";
+  A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";if(A.nome==="Não sei")A.nome="Atleta";
   passo("quiz_nome");
   A.tel=await pedirWhats();
-  passo("quiz_whats");
+  if(A.tel)passo("quiz_whats");
   enviarContato('diagnostico');
   await say(`Prazer, ${A.nome}! Vamos lá.`);
   await say("Qual a tua <b>categoria</b> hoje?");
