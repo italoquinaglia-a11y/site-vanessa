@@ -31,21 +31,16 @@
     mostrada = true; passo('saida_aberta');
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var w = document.createElement('div'); w.id = 'vks'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
-    w.innerHTML = '<div class="f" style="position:relative"><button class="x" aria-label="Fechar">×</button><h3>Antes de ir: o que faltou?</h3><p>Um toque e pronto. Sua resposta me ajuda a melhorar.</p><div id="vks-b"></div></div>';
+    w.innerHTML = '<div class="f" style="position:relative"><button class="x" aria-label="Fechar">×</button><div id="vks-b"></div></div>';
     document.body.appendChild(w);
     w.addEventListener('click', function (ev) { if (ev.target === w) fechar(); });
     w.querySelector('.x').onclick = fechar;
-    var box = document.getElementById('vks-b');
-    OPCOES.forEach(function (t) {
-      var b = document.createElement('button'); b.className = 'o'; b.textContent = t;
-      b.onclick = function () { evento(t); contato(t); };
-      box.appendChild(b);
-    });
+    contato('Saída do site');
     try { fbq && fbq('trackCustom', 'ExitSurveyShown', { gatilho: gatilho }); } catch (e) {}
   }
   function contato(motivo) {
     var box = document.getElementById('vks-b');
-    box.innerHTML = '<p style="color:#f5f5f5;font-size:15px;margin-bottom:10px">Obrigada! Quer que a Vanessa te ajude a escolher a raquete? Deixe seu WhatsApp e ela te responde para tirar suas dúvidas, sem compromisso.</p>' +
+    box.innerHTML = '<h3 style="margin-bottom:6px">Antes de ir: quer ajuda para escolher sua raquete?</h3><p style="color:#f5f5f5;font-size:15px;margin-bottom:10px">Deixe seu WhatsApp e a Vanessa te chama para tirar suas dúvidas, sem compromisso.</p>' +
       '<input type="text" id="vks-n" placeholder="Seu nome" maxlength="60" autocomplete="given-name"><input type="tel" id="vks-t" placeholder="WhatsApp com DDD" maxlength="20" autocomplete="tel">' +
       '<label><input type="checkbox" id="vks-c"><span>Autorizo a Vanessa Kreitchmann a me chamar no WhatsApp sobre esta dúvida. <a href="/privacidade/" target="_blank" style="color:inherit">Privacidade</a></span></label>' +
       '<button class="go" id="vks-g">Quero ajuda</button><button class="sk" id="vks-s">Agora não</button>';
@@ -54,7 +49,7 @@
       var n = document.getElementById('vks-n').value.trim(), t = document.getElementById('vks-t').value.trim(), c = document.getElementById('vks-c').checked;
       var d = t.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
       if (!n || !(d.length === 10 || d.length === 11) || !c) { document.getElementById('vks-g').textContent = 'Preencha nome, WhatsApp e marque a autorização'; return; }
-      passo('saida_contato');
+      passo('saida_contato'); evento('contato_enviado');
       enviar({ id: id, etapa: 'saida', nome: n, tel: t, consentimento: true, origem: 'site', motivo: motivo, orig: (window.VK && window.VK.detalhe) ? window.VK.detalhe() : {} });
       box.innerHTML = '<p style="color:#f5f5f5;font-size:15px">Pronto! Em instantes ela te chama no WhatsApp.</p><button class="sk" id="vks-f">Fechar</button>';
       document.getElementById('vks-f').onclick = fechar;
