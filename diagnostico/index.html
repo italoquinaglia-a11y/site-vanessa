@@ -144,7 +144,7 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
   await say(semRaquete?"E você sente algum <b>desconforto</b> quando joga (nas aulas ou com raquete emprestada)?":"Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   const dor=A.dor!=="Não sinto nada";
-  if(dor){await say(`Entendi. Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias, e muitas vezes tem a ver com peso, balance ou rigidez da raquete.`)}
+  if(dor){await say(semRaquete?`Entendi. Desconforto no ${A.dor.toLowerCase()} é comum em quem joga com raquete emprestada ou que não foi pensada pro seu jogo. Acertar peso, balance e rigidez já ajuda muito.`:`Entendi. Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias, e muitas vezes tem a ver com peso, balance ou rigidez da raquete.`)}
   else{await say("Ótimo! Então dá pra focar em extrair o máximo do teu jogo 🙌")}
   if(semRaquete){A.raquete="ainda não tem";}
   else{await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");
@@ -168,8 +168,11 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
     : `Investimento: <b>R$ ${pix} no PIX ou R$ ${cartao} em até 2x no crédito</b>.`;
   const opcoes = ({ pix, cartao }) => [`Completa — R$ ${pix} no PIX`, `Completa — R$ ${cartao} em até 2x no crédito`, "Express — R$ 197", "Quero tirar dúvidas antes"];
   let preco = precoAtual();
-  await say(`Funciona assim: a <b>Consultoria Completa</b> é uma videochamada de 30 a 45 minutos comigo, com acompanhamento da adaptação. ${investimento(preco)}`);
-  await say("Também tem a <b>Consultoria Express</b> por <b>R$ 197</b>, com análise por áudio e mensagem, sem videochamada.");
+  const card=(p)=>{const promo=p.pix<precoNormal.pix;return `<div style="min-width:240px"><div style="font-size:12px;opacity:.7;margin-bottom:6px">COMO FUNCIONA</div>`+
+  `<div style="border:1.5px solid #e8d94a;border-radius:10px;padding:10px;margin-bottom:8px"><b>Consultoria Completa</b><div style="font-size:13px;opacity:.8;margin:2px 0 6px">Videochamada de 30 a 45 min comigo + acompanhamento da adaptação.</div>`+
+  `${promo?`<div style="font-size:12.5px;opacity:.7">${'Black: de <s>R$ '+precoNormal.pix+'</s>'}</div>`:''}<div style="font-size:22px;font-weight:800;line-height:1.1">R$ ${p.pix} <span style="font-size:13px;font-weight:600">no PIX</span></div><div style="font-size:13px;opacity:.8">ou R$ ${p.cartao} em até 2x no crédito</div></div>`+
+  `<div style="border:1px solid #ddd;border-radius:10px;padding:10px"><b>Consultoria Express</b><div style="font-size:13px;opacity:.8;margin:2px 0 4px">Análise por áudio e mensagem, sem videochamada.</div><div style="font-size:18px;font-weight:800">R$ 197</div></div></div>`};
+  await say(card(preco));
   await say("Qual faz mais sentido pra você?");
   A.opcao = await choose(opcoes(preco));
   if (A.opcao.startsWith("Completa") && preco !== precoAtual()) {
