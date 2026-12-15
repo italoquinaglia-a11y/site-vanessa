@@ -411,7 +411,7 @@ LINKS_BODY = """
   <h1>Vanessa Kreitchmann</h1>
   <p class="sub">Especialista em raquetes de beach tennis</p>
   <p class="prova">+90 mil consultorias realizadas</p>
-  <a class="b pri" href="/quiz/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
+  <a class="b pri" href="/start/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
   <a class="b wa" id="lk-wa" href="https://api.whatsapp.com/send?phone=""" + WA_BIO + """&text=Ol%C3%A1%2C%20Vanessa!%20Vim%20pelo%20teu%20Instagram%20e%20quero%20saber%20da%20consultoria" data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>
   <a class="b" href="/?utm_source=instagram&utm_medium=bio" data-ev="site">Como funciona a consultoria</a>
   <a class="b" href="https://www.mercadolivre.com.br/social/vanessakreitchmann" target="_blank" rel="noopener" data-ev="loja">VK Store<span class="mini">produtos aprovados por mim</span></a>
@@ -463,6 +463,10 @@ if __name__ == "__main__":
         chat, "", robots="noindex", saida=True))
     write("links/index.html", page("Vanessa Kreitchmann | Consultoria de raquetes de beach tennis", "Especialista em raquetes de beach tennis, com mais de 90 mil consultorias. Faça o teste da raquete ideal, agende sua consultoria pelo WhatsApp e veja os produtos que eu aprovo.",
         LINKS_BODY, LINKS_CSS, extra_head=LINKS_HEAD, saida=True))
+    start = (ROOT / "start" / "start.html").read_text(encoding="utf-8")
+    write("start/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
+        "Assista ao vídeo e faça o teste rápido: descubra a raquete ideal para o seu jogo.",
+        start, "", robots="noindex", saida=True))
     quiz = (ROOT / "quiz" / "quiz.html").read_text(encoding="utf-8")
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
