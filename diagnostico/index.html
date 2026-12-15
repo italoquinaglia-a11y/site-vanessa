@@ -123,7 +123,7 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
 (async()=>{
   await wait(400);
   await say("Oi! Aqui é a Vanessa 👋🎾");
-  await say(VAR==="B"?"Em 3 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 4 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
+  await say(VAR==="B"?"Com poucas perguntinhas eu já consigo ter uma primeira ideia de qual raquete faz sentido pro teu jogo (ou se a atual está te ajudando ou atrapalhando). Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Com poucas perguntinhas rápidas eu já consigo ter uma primeira ideia de qual raquete faz sentido pro teu jogo (ou se a atual está te ajudando ou atrapalhando).");
   passo("quiz_inicio");
   await say("Primeiro: como você se chama?");
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";if(A.nome==="Não sei")A.nome="Atleta";
@@ -137,17 +137,24 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
   if(VAR==="A"){await say("E quantas vezes por semana você joga?");
   A.freq=await choose(["1x","2x","3x","4x ou mais"]);}else{A.freq="não perguntado"}
-  await say("Você sente algum <b>desconforto</b> depois de jogar?");
+  await say("Você já tem uma <b>raquete</b> sua?");
+  A.tem=await choose(["Sim, uso uma","Tenho uma simples ou emprestada","Ainda não tenho"]);
+  const semRaquete=A.tem==="Ainda não tenho";
+  await say(semRaquete?"Ótimo, então dá pra acertar de primeira, sem gastar errado 🎯":"Beleza!");
+  await say(semRaquete?"E você sente algum <b>desconforto</b> quando joga (nas aulas ou com raquete emprestada)?":"Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   const dor=A.dor!=="Não sinto nada";
   if(dor){await say(`Entendi. Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias, e muitas vezes tem a ver com peso, balance ou rigidez da raquete.`)}
   else{await say("Ótimo! Então dá pra focar em extrair o máximo do teu jogo 🙌")}
-  await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");
-  A.raquete=await ask("Ex.: Shark Predator, 360g");
+  if(semRaquete){A.raquete="ainda não tem";}
+  else{await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");
+  A.raquete=await ask("Ex.: Shark Predator, 360g");}
   track('Lead',{content_category:A.categoria,content_name:A.dor});
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
   const comp=["C","D"].includes(A.categoria), ini=A.categoria==="Iniciante";
-  await say(dor
+  await say(semRaquete
+    ? `Obrigada, ${A.nome}! Quem ainda não tem raquete ganha muito em <b>escolher a primeira com orientação</b>: evita gastar errado e o jogo evolui mais rápido.`
+    : dor
     ? `Obrigada, ${A.nome}! Pelo que você contou, <b>vale muito olhar a configuração da tua raquete</b>. Às vezes nem precisa trocar, só ajustar.`
     : ini ? `Obrigada, ${A.nome}! Pra quem tá começando, <b>acertar a primeira raquete</b> faz o jogo evoluir bem mais rápido.`
     : comp ? `Obrigada, ${A.nome}! Na categoria ${A.categoria}, <b>a configuração certa</b> faz muita diferença em controle e consistência nos torneios.`
@@ -171,7 +178,7 @@ const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='C
     A.opcao = await choose(opcoes(preco));
   }
   await say(A.opcao.startsWith("Quero")?"Claro! Me chama no WhatsApp que eu te explico tudo 💛":"Perfeito! Me chama no WhatsApp que eu já recebo tuas respostas e te passo os horários e os próximos passos 💛");
-  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete:\n• Categoria: ${A.categoria}\n${VAR==='A'?`• Jogo: ${A.freq} por semana\n`:''}• Desconforto: ${A.dor}\n• Raquete: ${A.raquete}\n• Interesse: ${A.opcao}`;
+  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete:\n• Categoria: ${A.categoria}\n${VAR==='A'?`• Jogo: ${A.freq} por semana\n`:''}• Desconforto: ${A.dor}\n• Tem raquete: ${A.tem}\n• Raquete: ${A.raquete}\n• Interesse: ${A.opcao}`;
   reply.innerHTML=`<a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">${WA_ICON}Continuar no WhatsApp</a><div class="fine">Consultoria de equipamento. Não substitui avaliação médica.</div>`;
   document.getElementById('wa').onclick=()=>{passo('quiz_agendar');enviarContato('concluiu');track('Contact',{content_category:A.categoria,content_name:A.opcao});V.evento('contato_whatsapp',{pagina:'diagnostico'})};
 })();
