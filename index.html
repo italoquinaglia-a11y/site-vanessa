@@ -49,15 +49,15 @@ body{background:#000;display:flex;justify-content:center}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid #262626}
 .top b{font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:.02em}.top small{display:block;color:#a8a8a8;font-size:11.5px}
 .top a{font-size:12px;color:#a8a8a8;text-decoration:none}
-h1{font-size:20px;text-align:center;padding:14px 18px 10px}
+h1{font-size:21px;text-align:center;padding:16px 18px 12px}
 h1 em{font-style:normal;color:var(--gold)}
-#vwrap{position:relative;margin:0 auto;width:min(46vw,176px);aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;transition:height .25s,opacity .25s}
+#vwrap{position:relative;margin:0 auto;width:min(56vw,230px);aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;transition:height .25s,opacity .25s}
 #vwrap.min{position:fixed;top:56px;right:10px;width:76px;z-index:7;border:2px solid var(--gold);box-shadow:0 4px 14px #000a;margin:0}
 #vwrap.min #tap{display:none!important}
 #player,#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #tap{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding-bottom:22px;background:linear-gradient(transparent 55%,#000b);border:0;color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
-#tap span{background:var(--gold);color:#121212;border-radius:22px;padding:8px 12px;font-size:13px;white-space:nowrap}
-#pbar{height:4px;background:#2a2a2a;width:min(46vw,176px);margin:8px auto 0;border-radius:3px;overflow:hidden}
+#tap span{background:var(--gold);color:#121212;border-radius:22px;padding:10px 16px}
+#pbar{height:4px;background:#2a2a2a;width:min(56vw,230px);margin:8px auto 0;border-radius:3px;overflow:hidden}
 #pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .4s linear}
 #vwrap.min+#pbar{display:none}
 h1.min{display:none}
@@ -68,9 +68,8 @@ h1.min{display:none}
 .prog{height:6px;background:#262626;border-radius:4px;overflow:hidden;margin-bottom:14px}
 .prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
 .q{font-family:Montserrat,sans-serif;font-weight:700;font-size:18px;margin-bottom:12px}
-.opts{display:grid;gap:8px}
-.opts.duas{grid-template-columns:1fr 1fr}.opts.duas .opt:last-child:nth-child(odd){grid-column:1/-1}
-.opt{background:#1c1c1c;border:1.5px solid #333;color:#fff;font:600 16px Inter,sans-serif;padding:13px 14px;border-radius:12px;text-align:left;cursor:pointer}
+.opts{display:grid;gap:9px}
+.opt{background:#1c1c1c;border:1.5px solid #333;color:#fff;font:600 16px Inter,sans-serif;padding:14px;border-radius:12px;text-align:left;cursor:pointer}
 .opt:active{background:var(--gold);color:#121212;border-color:var(--gold)}
 .fld{width:100%;background:#1c1c1c;border:1.5px solid #333;color:#fff;font:16px Inter,sans-serif;padding:14px;border-radius:12px;margin-bottom:9px}
 .fine{font-size:11.5px;color:#8e8e8e;margin:4px 0 12px}.fine a{color:#bbb}
@@ -104,7 +103,7 @@ var A={},$=function(i){return document.getElementById(i)};
 // ---- vídeo ----
 var yt=null,jaTocou=false,usuario=false,marcos={25:0,50:0,75:0},btnOn=false,vwrap=$('vwrap');
 window.onYouTubeIframeAPIReady=function(){
-  yt=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:VID,playerVars:{autoplay:1,mute:1,controls:0,disablekb:1,playsinline:1,rel:0,modestbranding:1,fs:0,iv_load_policy:3},
+  yt=new YT.Player('player',{host:'https://www.youtube-nocookie.com',videoId:VID,playerVars:{autoplay:1,mute:1,controls:1,playsinline:1,rel:0,modestbranding:1,fs:0,iv_load_policy:3},
     events:{onReady:function(e){try{e.target.mute();e.target.playVideo()}catch(x){}},
       onStateChange:function(e){if(e.data===1&&!jaTocou){jaTocou=true;passo(usuario?'vsl_play_user':'vsl_play_auto',h);fb('VideoPlay',{origem:usuario?'usuario':'auto'})}}}});
   setInterval(function(){try{if(!yt||yt.getPlayerState()!==1)return;var t=yt.getCurrentTime(),d=yt.getDuration();if(!d)return;var f=t/d;
@@ -114,12 +113,12 @@ window.onYouTubeIframeAPIReady=function(){
 };
 q1();
 $('tap').onclick=function(){usuario=true;this.style.display='none';try{yt.unMute();yt.seekTo(0,true);yt.playVideo()}catch(x){}passo('vsl_toque',h)};
-var iniciou=false;function recolhe(){if(iniciou)return;iniciou=true;passo('vsl_inicio',h);fb('ViewContent',{content_name:'vsl_quiz_inicio'});vwrap.classList.add('min');$('hl').classList.add('min');window.scrollTo(0,0);$('quiz').classList.add('mini');$('pbar').style.display='none'}
+var iniciou=false;function recolhe(){if(iniciou)return;iniciou=true;passo('vsl_inicio',h);fb('ViewContent',{content_name:'vsl_quiz_inicio'});vwrap.classList.add('min');$('quiz').classList.add('mini');$('pbar').style.display='none'}
 vwrap.onclick=function(){if(vwrap.classList.contains('min')){usuario=true;try{yt.unMute();yt.playVideo()}catch(x){}passo('vsl_toque',h)}};
 // ---- quiz ----
 var telOk=function(t){var d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
 function prog(n){document.querySelector('.prog i').style.width=n+'%'}
-function opcoes(titulo,lista,fn,pct){prog(pct);$('qa').innerHTML='<div class="q"></div><div class="opts'+(lista.length>2?' duas':'')+'"></div>';$('qa').firstChild.textContent=titulo;
+function opcoes(titulo,lista,fn,pct){prog(pct);$('qa').innerHTML='<div class="q"></div><div class="opts"></div>';$('qa').firstChild.textContent=titulo;
   lista.forEach(function(o){var b=document.createElement('button');b.className='opt';b.type='button';b.textContent=o;b.onclick=function(){fn(o)};$('qa').lastChild.appendChild(b)});}
 function q1(){opcoes('Qual é o seu nível no beach tennis?',['Iniciante','D','C','B','A / Pro'],function(o){recolhe();A.nivel=o;passo('vsl_nivel',o);q2()},10)}
 function q2(){opcoes('Você já tem raquete?',['Já tenho','Ainda não tenho'],function(o){A.raquete=o;passo('vsl_raquete',o);q3()},40)}
