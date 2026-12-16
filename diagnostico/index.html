@@ -153,11 +153,29 @@ function irWhats(msg,pagina,cat,nome){
   setTimeout(()=>{marcar();setTimeout(()=>{location.href=url},350)},1200);
 }
 
+// Atalho (Ítalo, 16/12/2026): quem não quer responder as perguntas chama direto no WhatsApp, sem perder o lead.
+async function querQuizOuWhats(pagina){
+  const r=await choose(["Bora, quero fazer","Prefiro chamar no WhatsApp"]);
+  if(r!=="Prefiro chamar no WhatsApp")return true;
+  passo("quiz_pulou_whats");
+  await say("Claro! Te levando pro meu WhatsApp agora 💛");
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(V.saudacao()+" Quero saber mais sobre a consultoria para escolha da raquete ideal 🎾")}`;
+  let foi=false;
+  const marcar=()=>{if(foi)return;foi=true;track('Contact',{content_name:'pulou_quiz'});try{V.leadGoogle('','')}catch(e){}V.evento('contato_whatsapp',{pagina,modo:'pulou_quiz'})};
+  reply.innerHTML=`<a class="wa" id="wa" href="${url}">${WA_ICON}Abrir meu WhatsApp</a>`;
+  scroll();
+  document.getElementById('wa').onclick=marcar;
+  setTimeout(()=>{marcar();setTimeout(()=>{location.href=url},350)},1200);
+  return false;
+}
+
 (async()=>{
   await wait(400);
   await say("Oi! Aqui é a Vanessa 👋🎾");
   await say(VAR==="B"?"Em 5 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 5 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
   passo("quiz_inicio");
+  await say("Bora? Se preferir, me chama direto no WhatsApp.");
+  if(!(await querQuizOuWhats('diagnostico')))return;
   await say("Primeiro: como você se chama?");
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";if(A.nome==="Não sei")A.nome="Atleta";
   passo("quiz_nome");
