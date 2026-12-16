@@ -25,7 +25,6 @@ fbq('init','905228488881016');fbq('track','PageView');</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5PMSVCMT');</script>
 
-
 <script src="/js/saida.js" defer></script>
 <style>
 :root{--gold:#e8d94a;--gold-d:#d1c12a;--dark:#121212;--card:#1c1c1c;--muted:#262626;--wa:#25d366}
@@ -110,84 +109,63 @@ const VAR=(()=>{try{let v=localStorage.getItem('vk_diag_var');if(v!=='A'&&v!=='B
 const telOk=t=>{const d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'');return d.length===11&&d[2]==='9'||d.length===10};
 function passo(e,v){try{if(/^quiz_(inicio|whats|agendar)$/.test(e)){fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,e:'diag_'+VAR.toLowerCase()+'_'+e.slice(5)})}).catch(()=>{})}fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
-  if(!VISITA||!A.tel)return;
-  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome||'Atleta',tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
+  if(!VISITA||!A.tel||!A.nome)return;
+  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
-  await say((VAR==="A"?"Antes de começar: qual o seu <b>WhatsApp com DDD</b>? Eu vou te mandar o resultado da sua pré-avaliação por lá 😉":"Me passa seu <b>WhatsApp</b> que eu te envio o resultado por lá 😉")+"<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
+  await say("E qual o seu <b>WhatsApp com DDD</b>? Se a gente se desencontrar aqui, eu posso te chamar por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta pré-avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
-  if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD? É por lá que eu te mando o resultado.");t=await askTel("(11) 99999-9999");}
-  if(telOk(t)){try{sessionStorage.setItem('vk_tel',t)}catch(e){}}
+  if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD?");t=await askTel("(11) 99999-9999");}
   return telOk(t)?t:'';
 }
 const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='Contact'?'Contact':'SubmitForm')}catch(e){}};
+// Fim do quiz: abre o WhatsApp sozinho (sem precisar clicar). O botão fica na tela só de reserva.
+function irWhats(msg,pagina,cat,nome){
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  let foi=false;
+  const marcar=()=>{if(foi)return;foi=true;passo('quiz_agendar');enviarContato('concluiu');track('Contact',{content_category:cat,content_name:nome});V.evento('contato_whatsapp',{pagina,modo:'automatico'})};
+  reply.innerHTML=`<a class="wa" id="wa" href="${url}">${WA_ICON}Abrir meu WhatsApp</a><div class="fine">Consultoria de equipamento. Não substitui avaliação médica.</div>`;
+  scroll();
+  document.getElementById('wa').onclick=marcar;
+  setTimeout(()=>{marcar();setTimeout(()=>{location.href=url},350)},1200);
+}
 
 (async()=>{
   await wait(400);
   await say("Oi! Aqui é a Vanessa 👋🎾");
-  await say("Com poucas perguntinhas eu já consigo ter uma primeira ideia de qual raquete faz sentido pro teu jogo (ou se a atual está te ajudando ou atrapalhando). Aviso já: a pré-avaliação é por aqui, mas a consultoria completa com a Vanessa é paga. As perguntas servem pra eu entender o teu caso.");
+  await say(VAR==="B"?"Em 3 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 4 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
   passo("quiz_inicio");
-  if(VAR==="A"){A.tel=await pedirWhats();
-  if(A.tel){passo("quiz_whats");enviarContato('diagnostico');}
-  await say(A.tel?"Anotado! 💛 Agora me conta: como você se chama?":"Sem problema. Como você se chama?");}
-  else{await say("Primeiro: como você se chama?");A.tel='';}
+  await say("Primeiro: como você se chama?");
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";if(A.nome==="Não sei")A.nome="Atleta";
   passo("quiz_nome");
-  if(VAR==="A")enviarContato('diagnostico');
+  A.tel=await pedirWhats();
+  if(A.tel)passo("quiz_whats");
+  enviarContato('diagnostico');
   await say(`Prazer, ${A.nome}! Vamos lá.`);
   await say("Qual a tua <b>categoria</b> hoje?");
   A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
-  await say("E quantas vezes por semana você joga?");
-  A.freq=await choose(["1x","2x","3x","4x ou mais"]);
-  await say("Você já tem uma <b>raquete</b> sua?");
-  A.tem=await choose(["Sim, uso uma","Tenho uma simples ou emprestada","Ainda não tenho"]);
-  const semRaquete=A.tem==="Ainda não tenho";
-  await say(semRaquete?"Ótimo, então dá pra acertar de primeira, sem gastar errado 🎯":"Beleza!");
-  await say(semRaquete?"E você sente algum <b>desconforto</b> quando joga (nas aulas ou com raquete emprestada)?":"Você sente algum <b>desconforto</b> depois de jogar?");
+  if(VAR==="A"){await say("E quantas vezes por semana você joga?");
+  A.freq=await choose(["1x","2x","3x","4x ou mais"]);}else{A.freq="não perguntado"}
+  await say("Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   const dor=A.dor!=="Não sinto nada";
-  if(dor){await say(semRaquete?`Entendi. Desconforto no ${A.dor.toLowerCase()} é comum em quem joga com raquete emprestada ou que não foi pensada pro seu jogo. Acertar peso, balance e rigidez já ajuda muito.`:`Entendi. Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias, e muitas vezes tem a ver com peso, balance ou rigidez da raquete.`)}
+  if(dor){await say(`Entendi. Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias, e muitas vezes tem a ver com peso, balance ou rigidez da raquete.`)}
   else{await say("Ótimo! Então dá pra focar em extrair o máximo do teu jogo 🙌")}
-  if(semRaquete){A.raquete="ainda não tem";}
-  else{await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");
-  A.raquete=await ask("Ex.: Shark Predator, 360g");}
-  if(VAR==='B'){await say(`Pronto, ${A.nome}! Pra eu te mandar o resultado da pré-avaliação, qual o seu <b>WhatsApp com DDD</b>?`);A.tel=await pedirWhats();if(A.tel){passo('quiz_whats');enviarContato('diagnostico');}}
-  track('Lead',{content_category:A.categoria});
+  await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");
+  A.raquete=await ask("Ex.: Shark Predator, 360g");
+  track('Lead',{content_category:A.categoria,content_name:A.dor});
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
   const comp=["C","D"].includes(A.categoria), ini=A.categoria==="Iniciante";
-  await say(semRaquete
-    ? `Obrigada, ${A.nome}! Quem ainda não tem raquete ganha muito em <b>escolher a primeira com orientação</b>: evita gastar errado e o jogo evolui mais rápido.`
-    : dor
+  await say(dor
     ? `Obrigada, ${A.nome}! Pelo que você contou, <b>vale muito olhar a configuração da tua raquete</b>. Às vezes nem precisa trocar, só ajustar.`
     : ini ? `Obrigada, ${A.nome}! Pra quem tá começando, <b>acertar a primeira raquete</b> faz o jogo evoluir bem mais rápido.`
     : comp ? `Obrigada, ${A.nome}! Na categoria ${A.categoria}, <b>a configuração certa</b> faz muita diferença em controle e consistência nos torneios.`
     : `Obrigada, ${A.nome}! Com peso, balance e EVA alinhados ao teu estilo, dá pra ganhar controle e conforto.`);
-  const fimPromocao = Infinity; // Black: sem data de fim (Vanessa, 07/12/2026)
-  const precoPromocional = { pix: 312, cartao: 353 };
-  const precoNormal = { pix: 390, cartao: 415 };
-  const precoAtual = () => Date.now() < fimPromocao ? precoPromocional : precoNormal;
-  const investimento = ({ pix, cartao }) => pix < precoNormal.pix
-    ? `Estamos na <b>Black</b>! De <s>R$ ${precoNormal.pix}</s> por <b>R$ ${pix} no PIX</b> ou <b>R$ ${cartao} em até 2x no crédito</b>.`
-    : `Investimento: <b>R$ ${pix} no PIX ou R$ ${cartao} em até 2x no crédito</b>.`;
-  const opcoes = ({ pix, cartao }) => [`Completa — R$ ${pix} no PIX`, `Completa — R$ ${cartao} em até 2x no crédito`, "Express — R$ 197", "Quero tirar dúvidas antes"];
-  let preco = precoAtual();
-  const card=(p)=>{const promo=p.pix<precoNormal.pix;return `<div style="min-width:240px"><div style="font-size:12px;opacity:.7;margin-bottom:6px">COMO FUNCIONA</div>`+
-  `<div style="border:1.5px solid #e8d94a;border-radius:10px;padding:10px;margin-bottom:8px"><b>Consultoria Completa</b><div style="font-size:13px;opacity:.8;margin:2px 0 6px">Videochamada de 30 a 45 min comigo + acompanhamento da adaptação.</div>`+
-  `${promo?`<div style="font-size:12.5px;opacity:.7">${'Black: de <s>R$ '+precoNormal.pix+'</s>'}</div>`:''}<div style="font-size:22px;font-weight:800;line-height:1.1">R$ ${p.pix} <span style="font-size:13px;font-weight:600">no PIX</span></div><div style="font-size:13px;opacity:.8">ou R$ ${p.cartao} em até 2x no crédito</div></div>`+
-  `<div style="border:1px solid #ddd;border-radius:10px;padding:10px"><b>Consultoria Express</b><div style="font-size:13px;opacity:.8;margin:2px 0 4px">Análise por áudio e mensagem, sem videochamada.</div><div style="font-size:18px;font-weight:800">R$ 197</div></div></div>`};
-  await say(card(preco));
-  await say("Qual faz mais sentido pra você?");
-  A.opcao = await choose(opcoes(preco));
-  if (A.opcao.startsWith("Completa") && preco !== precoAtual()) {
-    preco = precoAtual();
-    await say(`A promoção terminou. ${investimento(preco)} Qual opção faz mais sentido pra você?`);
-    A.opcao = await choose(opcoes(preco));
-  }
-  await say(A.opcao.startsWith("Quero")?"Claro! Me chama no WhatsApp que eu te explico tudo 💛":"Perfeito! Me chama no WhatsApp que eu já recebo tuas respostas e te passo os horários e os próximos passos 💛");
-  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete:\n• Categoria: ${A.categoria}\n• Jogo: ${A.freq} por semana\n• Desconforto: ${A.dor}\n• Tem raquete: ${A.tem}\n• Raquete: ${A.raquete}\n• Interesse: ${A.opcao}`;
-  reply.innerHTML=`<a class="wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">${WA_ICON}Continuar no WhatsApp</a><div class="fine">Consultoria de equipamento. Não substitui avaliação médica.</div>`;
-  document.getElementById('wa').onclick=()=>{passo('quiz_agendar');enviarContato('concluiu');track('Contact',{content_category:A.categoria,content_name:A.opcao});V.evento('contato_whatsapp',{pagina:'diagnostico'})};
+  passo("quiz_resultado");
+  await say("Te levando pro meu WhatsApp agora, suas respostas já vão junto 💛");
+  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete. Quero saber mais sobre a consultoria 🎾\n• Categoria: ${A.categoria}\n${VAR==='A'?`• Jogo: ${A.freq} por semana\n`:''}• Desconforto: ${A.dor}\n• Raquete: ${A.raquete}`;
+  irWhats(msg,'diagnostico',A.categoria,A.dor);
 })();
 </script>
 
