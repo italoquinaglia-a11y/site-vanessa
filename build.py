@@ -201,7 +201,7 @@ def home_seo():
 HOME_BODY = f"""
 <header class="top"><div class="wrap">
   <div class="brand">Vanessa Kreitchmann<small>Consultoria personalizada de raquetes</small></div>
-  <a class="btn" href="/start/" data-cta="header">Pré-avaliação</a>
+  <a class="btn" href="/diagnostico/" data-cta="header">Pré-avaliação</a>
 </div></header>
 
 <section class="hero"><div class="wrap grid">
@@ -209,12 +209,12 @@ HOME_BODY = f"""
     <span class="pill">Especialista em raquetes de Beach Tennis</span>
     <h1>Escolha a raquete certa. <em>Jogue com mais conforto.</em> Evolua de verdade.</h1>
     <p class="lead"><b>Consultoria individual</b> por <b>videochamada com duração entre 30 e 45 minutos</b> para ajudar você a escolher uma raquete adequada ao seu nível, estilo de jogo e objetivos — antes de investir no modelo errado. A Vanessa não vende raquetes: a recomendação é técnica, personalizada e independente.</p>
-    <div class="cta"><a class="btn" href="/start/" data-cta="hero">Fazer pré-avaliação {ARROW}</a></div>
+    <div class="cta"><a class="btn" href="/diagnostico/" data-cta="hero">Fazer pré-avaliação {ARROW}</a></div>
     <p class="note">Leva menos de 1 minuto • Investimento informado ao final da pré-avaliação • Horários pelo WhatsApp</p>
     <div class="stats"><div><b>80.000+</b><span>Consultorias realizadas</span></div><div><b>12+</b><span>Anos de experiência</span></div><div><b>50+</b><span>Marcas atendidas</span></div></div>
   </div>
   <div class="video" id="video"><img src="/img/vanessa-hero-2.jpg" alt="Vanessa Kreitchmann com raquetes de beach tennis" loading="eager"><button aria-label="Assistir vídeo"><svg width="30" height="30" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></button></div>
-  <div class="cta-mob"><a class="btn" href="/start/" data-cta="hero_video">Fazer pré-avaliação {ARROW}</a></div>
+  <div class="cta-mob"><a class="btn" href="/diagnostico/" data-cta="hero_video">Fazer pré-avaliação {ARROW}</a></div>
 </div></section>
 
 <section class="s alt"><div class="wrap two">
@@ -282,13 +282,13 @@ HOME_BODY = f"""
   <h2>Você pode continuar tentando acertar sozinho…</h2>
   <p class="body">Ou garantir agora a orientação de quem mais entende do assunto no Brasil.</p>
   <div class="strip">{''.join(f'<img src="/img/vanessa-social-{i}.jpg" alt="" loading="lazy">' for i in range(1,6))}</div>
-  <a class="btn" href="/start/" data-cta="final">Fazer minha pré-avaliação {ARROW}</a>
+  <a class="btn" href="/diagnostico/" data-cta="final">Fazer minha pré-avaliação {ARROW}</a>
   <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">Consultoria individual e paga por videochamada • Investimento informado ao final da pré-avaliação • Atendimento com horários limitados por semana</p>
 </div></section>
 
 <footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a> · <a href="/privacidade/">Política de privacidade</a></div></footer>
 
-<a class="wa-float" href="/start/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>
+<a class="wa-float" href="/diagnostico/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>
 
 <script>
 // Leva as UTMs da página para a pré-avaliação
@@ -411,8 +411,9 @@ LINKS_BODY = """
   <h1>Vanessa Kreitchmann</h1>
   <p class="sub">Especialista em raquetes de beach tennis</p>
   <p class="prova">+90 mil consultorias realizadas</p>
-  <a class="b pri" href="/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
+  <a class="b pri" href="/quiz/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
   <a class="b wa" id="lk-wa" href="https://api.whatsapp.com/send?phone=""" + WA_BIO + """&text=Ol%C3%A1%2C%20Vanessa!%20Vim%20pelo%20teu%20Instagram%20e%20quero%20saber%20da%20consultoria" data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>
+  <a class="b" href="/?utm_source=instagram&utm_medium=bio" data-ev="site">Como funciona a consultoria</a>
   <a class="b" href="https://www.mercadolivre.com.br/social/vanessakreitchmann" target="_blank" rel="noopener" data-ev="loja">VK Store<span class="mini">produtos aprovados por mim</span></a>
   <div class="soc">
     <a href="https://instagram.com/vankreitchmann/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></a>
@@ -446,20 +447,23 @@ def write(rel, html):
     p.write_text(html, encoding="utf-8")
     print("ok", rel, len(html))
 
-REDIR = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://vanessakreitchmann.com.br/"><title>Vanessa Kreitchmann</title><script>location.replace('/'+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url=/"></noscript></head><body></body></html>"""
-
 if __name__ == "__main__":
-    start = (ROOT / "start" / "start.html").read_text(encoding="utf-8")
     write("index.html", page("Consultoria de Raquetes | Vanessa Kreitchmann",
-        "Consultoria personalizada para escolha da raquete ideal de beach tennis. Assista ao vídeo e faça o teste rápido de 1 minuto.",
-        start, "", saida=True))
+        "Consultoria personalizada para escolha da raquete ideal de beach tennis. Análise técnica, acompanhamento completo e mais performance em quadra.",
+        HOME_BODY, HOME_CSS, extra_head=home_seo(), saida=True))
     write("grupo/index.html", page("Grupo do WhatsApp | Vanessa Kreitchmann", "Grupo do WhatsApp da Vanessa Kreitchmann.",
         GRUPO_BODY, GRUPO_CSS, pixel="1116193634600220", robots="noindex, nofollow"))
     write("pagamento-confirmado/index.html", page("Pagamento confirmado | Vanessa Kreitchmann", "Agende sua videochamada.",
         PAG_BODY + PAG_SCRIPT, GRUPO_CSS, robots="noindex, nofollow"))
     write("privacidade/index.html", page("Política de Privacidade | Vanessa Kreitchmann", "Como tratamos seus dados.", PRIV_BODY, PRIV_CSS))
     write("404.html", page("Vanessa Kreitchmann", "Consultoria de raquetes.", NF_BODY, GRUPO_CSS, robots="noindex"))
-    for old in ("diagnostico", "start", "quiz"):
-        write(old + "/index.html", REDIR)
+    chat = (ROOT / "diagnostico" / "chat.html").read_text(encoding="utf-8")
+    write("diagnostico/index.html", page("Pré-avaliação da sua raquete | Vanessa Kreitchmann",
+        "Responda 5 perguntas rápidas e receba a sua pré-avaliação no WhatsApp.",
+        chat, "", robots="noindex", saida=True))
     write("links/index.html", page("Vanessa Kreitchmann | Consultoria de raquetes de beach tennis", "Especialista em raquetes de beach tennis, com mais de 90 mil consultorias. Faça o teste da raquete ideal, agende sua consultoria pelo WhatsApp e veja os produtos que eu aprovo.",
         LINKS_BODY, LINKS_CSS, extra_head=LINKS_HEAD, saida=True))
+    quiz = (ROOT / "quiz" / "quiz.html").read_text(encoding="utf-8")
+    write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
+        "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
+        quiz, "", robots="noindex", saida=True))
