@@ -119,6 +119,29 @@ async function pedirWhats(){
   return telOk(t)?t:'';
 }
 const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='Contact'?'Contact':'SubmitForm')}catch(e){}};
+// Lead qualificado (estudo das 1.130 consultorias, 15/12/2026): joga 3x+ por semana OU disputa torneio = 90% de quem comprou.
+// Vai ao pixel de vendas da conta de anúncios (4576865462560522) como evento próprio, uma vez por visita.
+const PIXEL_VENDAS='4576865462560522';
+const qualificado=()=>['3x por semana','4x ou mais por semana'].includes(A.freq)||['Sim, com frequência','De vez em quando'].includes(A.torneio);
+let lqEnviado=false;
+function leadQualificado(){
+  if(lqEnviado||!qualificado())return; lqEnviado=true;
+  passo('quiz_qualificado');
+  try{const d=String(A.tel||'').replace(/\D/g,'');fbq('init',PIXEL_VENDAS,d.length>=10?{ph:(d.length<=11?'55':'')+d}:{});
+    fbq('trackSingleCustom',PIXEL_VENDAS,'LeadQualificado',{content_category:A.categoria,frequencia:A.freq,torneio:A.torneio,tempo:A.tempo||'',dor:A.dor||''},{eventID:'lq_'+VISITA});}catch(e){}
+  try{V.evento('lead_qualificado',{pagina:'diagnostico',categoria:A.categoria})}catch(e){}
+}
+// Fim do quiz: abre o WhatsApp sozinho (sem precisar clicar). O botão fica na tela só de reserva.
+function irWhats(msg,pagina,cat,nome){
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  let foi=false;
+  const marcar=()=>{if(foi)return;foi=true;passo('quiz_agendar');enviarContato('concluiu');track('Contact',{content_category:cat,content_name:nome});V.evento('contato_whatsapp',{pagina,modo:'automatico'})};
+  reply.innerHTML=`<a class="wa" id="wa" href="${url}">${WA_ICON}Abrir meu WhatsApp</a><div class="fine">Consultoria de equipamento. Não substitui avaliação médica.</div>`;
+  scroll();
+  document.getElementById('wa').onclick=marcar;
+  setTimeout(()=>{marcar();setTimeout(()=>{location.href=url},350)},1200);
+}
+
 // Fim do quiz: abre o WhatsApp sozinho (sem precisar clicar). O botão fica na tela só de reserva.
 function irWhats(msg,pagina,cat,nome){
   const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
@@ -133,7 +156,7 @@ function irWhats(msg,pagina,cat,nome){
 (async()=>{
   await wait(400);
   await say("Oi! Aqui é a Vanessa 👋🎾");
-  await say(VAR==="B"?"Em 3 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 4 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
+  await say(VAR==="B"?"Em 5 perguntinhas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando. Aviso já: a consultoria completa é paga, e essas perguntas servem pra eu entender o teu caso.":"Em 5 perguntinhas rápidas eu já consigo ter uma primeira ideia se a tua raquete está te ajudando ou atrapalhando.");
   passo("quiz_inicio");
   await say("Primeiro: como você se chama?");
   A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";if(A.nome==="Não sei")A.nome="Atleta";
@@ -145,15 +168,23 @@ function irWhats(msg,pagina,cat,nome){
   await say("Qual a tua <b>categoria</b> hoje?");
   A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
-  if(VAR==="A"){await say("E quantas vezes por semana você joga?");
-  A.freq=await choose(["1x","2x","3x","4x ou mais"]);}else{A.freq="não perguntado"}
+  passo("quiz_categoria",A.categoria);
+  await say("Há quanto tempo você joga beach tennis?");
+  A.tempo=await choose(["Menos de 6 meses","6 meses a 1 ano","1 a 2 anos","Mais de 2 anos"]);
+  passo("quiz_tempo",A.tempo);
+  await say("E quantas vezes por semana você joga?");
+  A.freq=(await choose(["1x","2x","3x","4x ou mais"]))+" por semana";
+  passo("quiz_freq",A.freq.replace(' por semana',''));
+  await say("Você disputa torneio?");
+  A.torneio=await choose(["Sim, com frequência","De vez em quando","Ainda não, mas quero","Não tenho interesse"]);
+  passo("quiz_torneio",A.torneio);
+  leadQualificado();
   await say("Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
+  passo("quiz_dor",A.dor);
   const dor=A.dor!=="Não sinto nada";
   if(dor){await say(`Entendi. Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias, e muitas vezes tem a ver com peso, balance ou rigidez da raquete.`)}
   else{await say("Ótimo! Então dá pra focar em extrair o máximo do teu jogo 🙌")}
-  await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");
-  A.raquete=await ask("Ex.: Shark Predator, 360g");
   track('Lead',{content_category:A.categoria,content_name:A.dor});
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
   const comp=["C","D"].includes(A.categoria), ini=A.categoria==="Iniciante";
@@ -164,7 +195,7 @@ function irWhats(msg,pagina,cat,nome){
     : `Obrigada, ${A.nome}! Com peso, balance e EVA alinhados ao teu estilo, dá pra ganhar controle e conforto.`);
   passo("quiz_resultado");
   await say("Te levando pro meu WhatsApp agora, suas respostas já vão junto 💛");
-  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete. Quero saber mais sobre a consultoria 🎾\n• Categoria: ${A.categoria}\n${VAR==='A'?`• Jogo: ${A.freq} por semana\n`:''}• Desconforto: ${A.dor}\n• Raquete: ${A.raquete}`;
+  const msg=`${V.saudacao()} Sou ${A.nome} e fiz a pré-avaliação da raquete. Quero saber mais sobre a consultoria 🎾\n• Categoria: ${A.categoria}\n• Joga há: ${A.tempo}\n• Frequência: ${A.freq}\n• Torneios: ${A.torneio}\n• Desconforto: ${A.dor}`;
   irWhats(msg,'diagnostico',A.categoria,A.dor);
 })();
 </script>

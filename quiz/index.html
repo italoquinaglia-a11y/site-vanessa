@@ -130,6 +130,18 @@ async function pedirWhats(){
   return telOk(t)?t:'';
 }
 const track=(ev,data)=>{try{fbq('track',ev,data)}catch(e){}try{ttq.track(ev==='Contact'?'Contact':'SubmitForm')}catch(e){}};
+// Lead qualificado (estudo das 1.130 consultorias, 15/12/2026): joga 3x+ por semana OU disputa torneio = 90% de quem comprou.
+// Vai ao pixel de vendas da conta de anúncios (4576865462560522) como evento próprio, uma vez por visita.
+const PIXEL_VENDAS='4576865462560522';
+const qualificado=()=>['3x por semana','4x ou mais por semana'].includes(A.freq)||['Sim, com frequência','De vez em quando'].includes(A.torneio);
+let lqEnviado=false;
+function leadQualificado(){
+  if(lqEnviado||!qualificado())return; lqEnviado=true;
+  passo('quiz_qualificado');
+  try{const d=String(A.tel||'').replace(/\D/g,'');fbq('init',PIXEL_VENDAS,d.length>=10?{ph:(d.length<=11?'55':'')+d}:{});
+    fbq('trackSingleCustom',PIXEL_VENDAS,'LeadQualificado',{content_category:A.categoria,frequencia:A.freq,torneio:A.torneio,tempo:A.tempo||'',dor:A.dor||''},{eventID:'lq_'+VISITA});}catch(e){}
+  try{V.evento('lead_qualificado',{pagina:'quiz',categoria:A.categoria})}catch(e){}
+}
 // Fim do quiz: abre o WhatsApp sozinho (sem precisar clicar). O botão fica na tela só de reserva.
 function irWhats(msg,pagina,cat,nome){
   const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
@@ -142,22 +154,13 @@ function irWhats(msg,pagina,cat,nome){
 }
 
 function perfil(){
-  const dor=A.dor!=="Não sinto nada", ini=A.categoria==="Iniciante"||A.incomoda==="Ainda não tenho raquete";
-  const comp=A.torneio!=="Não, jogo por diversão", intenso=["3x","4x ou mais"].includes(A.freq);
-  if(dor) return {n:"Raquete pesando no braço",p:`Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias${intenso?', ainda mais em quem joga '+A.freq+' por semana':''}. Muitas vezes tem a ver com peso, balance ou rigidez da raquete, e não com o seu jogo.`,
-    b:["Peso e balance podem estar sobrecarregando o braço","A rigidez da raquete muda o impacto a cada batida","Às vezes nem precisa trocar: um ajuste já resolve"]};
-  if(ini) return {n:"Primeira raquete",p:"Você está na melhor hora para acertar. A primeira raquete certa faz o jogo evoluir bem mais rápido e evita gastar duas vezes.",
-    b:["Raquete muito avançada atrapalha quem está começando","Peso e formato certos dão confiança desde o início","Você evita a compra por impulso (ou por indicação de vendedor)"]};
-  if(A.incomoda==="Falta potência") return {n:"Jogo pedindo mais potência",p:"A sensação de que a bola não sai pode vir da configuração da raquete, não só da técnica.",
-    b:["Balance e EVA mudam a saída de bola","Raquete mais pesada nem sempre é mais potente","Dá pra ganhar força sem perder controle"]};
-  if(A.incomoda==="Falta controle") return {n:"Jogo pedindo mais controle",p:"Bola que foge e erros a mais costumam ter relação com uma raquete que não combina com o seu estilo.",
-    b:["Ponto doce e balance influenciam a precisão","Raquete muito rígida pode deixar a bola 'escapar'","O ajuste certo dá mais consistência nos pontos longos"]};
-  if(A.incomoda==="Canso rápido") return {n:"Raquete pesada para o seu ritmo",p:`Cansar no fim do jogo${intenso?' jogando '+A.freq+' por semana':''} é sinal de que o equipamento pode estar exigindo mais do que deveria.`,
-    b:["Peso total e balance pesam mais do que parece","Fadiga derruba a técnica no fim do set","Uma configuração mais leve pode render mais"]};
-  if(comp) return {n:"Competidor(a) buscando o próximo nível",p:`Na categoria ${A.categoria}, com torneios no calendário, os detalhes do equipamento fazem diferença em resultado.`,
-    b:["Configuração alinhada ao seu estilo de jogo","Mais consistência quando a pressão aumenta","Decisão técnica, sem influência de marca"]};
-  return {n:"Ajuste fino no equipamento",p:"Seu jogo está bem encaminhado. Com peso, balance e EVA alinhados ao seu estilo, dá pra ganhar controle e conforto.",
-    b:["Pequenos ajustes, grande diferença","Saber se a sua raquete atual ainda é a ideal","Escolha certa na próxima troca"]};
+  const dor=A.dor!=="Não sinto nada", ini=A.categoria==="Iniciante"||A.tempo==="Menos de 6 meses";
+  const comp=A.torneio==="Sim, com frequência"||A.torneio==="De vez em quando", intenso=["3x","4x ou mais"].includes(A.freq.replace(' por semana',''));
+  if(dor) return {n:"Raquete pesando no braço",p:`Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias${intenso?', ainda mais em quem joga '+A.freq:''}. Muitas vezes tem a ver com peso, balance ou rigidez da raquete, e não com o seu jogo.`};
+  if(ini) return {n:"Primeira raquete",p:"Você está na melhor hora para acertar. A primeira raquete certa faz o jogo evoluir bem mais rápido e evita gastar duas vezes."};
+  if(comp) return {n:"Competidor(a) buscando o próximo nível",p:`Na categoria ${A.categoria}, com torneio no calendário, os detalhes do equipamento fazem diferença no resultado.`};
+  if(intenso) return {n:"Raquete pedindo ajuste para o seu ritmo",p:`Jogando ${A.freq}, peso e balance certos fazem diferença no fim do jogo e no braço.`};
+  return {n:"Ajuste fino no equipamento",p:"Com peso, balance e EVA alinhados ao seu estilo, dá pra ganhar controle e conforto."};
 }
 
 (async()=>{
@@ -180,21 +183,20 @@ function perfil(){
   A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
   await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
   passo("quiz_categoria",A.categoria);
+  await say("Há quanto tempo você joga beach tennis?");
+  A.tempo=await choose(["Menos de 6 meses","6 meses a 1 ano","1 a 2 anos","Mais de 2 anos"]);
+  passo("quiz_tempo",A.tempo);
   await say("Quantas vezes por semana você joga?");
-  A.freq=await choose(["1x","2x","3x","4x ou mais"]);
-  passo("quiz_freq",A.freq);
+  A.freq=(await choose(["1x","2x","3x","4x ou mais"]))+" por semana";
+  passo("quiz_freq",A.freq.replace(' por semana',''));
   await say("E torneio, você disputa?");
-  A.torneio=await choose(["Sim, com frequência","De vez em quando","Não, jogo por diversão"]);
+  A.torneio=await choose(["Sim, com frequência","De vez em quando","Ainda não, mas quero","Não tenho interesse"]);
   passo("quiz_torneio",A.torneio);
+  leadQualificado();
   await say("Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   if(A.dor!=="Não sinto nada")await say(`Hum, ${A.dor.toLowerCase()}… é o que eu mais escuto nas consultorias.`);
   passo("quiz_dor",A.dor);
-  await say("O que mais te <b>incomoda</b> no seu jogo hoje?");
-  A.incomoda=await choose(["Falta potência","Falta controle","Canso rápido","Ainda não tenho raquete","Nada específico"]);
-  passo("quiz_incomoda",A.incomoda);
-  if(A.incomoda!=="Ainda não tenho raquete"){await say("Qual <b>raquete</b> você usa hoje? Se souber o peso, melhor ainda.");A.raquete=await ask("Ex.: Shark Predator, 360g")}else A.raquete="Ainda não tenho";
-  passo("quiz_raquete");
   const P=perfil();
   track('Lead',{content_category:A.categoria,content_name:P.n});
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
@@ -203,7 +205,7 @@ function perfil(){
   await say("Na consultoria eu te digo <b>exatamente qual configuração é a certa pra você</b>.");
   passo("quiz_resultado");
   await say("Te levando pro meu WhatsApp agora, suas respostas já vão junto 💛");
-  const msg=`${V.saudacao()} Quero saber mais sobre a consultoria para escolha da raquete ideal 🎾\n\nSou ${A.nome} e fiz o teste da raquete no seu site.\n• Meu perfil: ${P.n}\n• Categoria: ${A.categoria}\n• Jogo: ${A.freq} por semana\n• Torneios: ${A.torneio}\n• Desconforto: ${A.dor}\n• O que incomoda: ${A.incomoda}\n• Raquete: ${A.raquete}`;
+  const msg=`${V.saudacao()} Quero saber mais sobre a consultoria para escolha da raquete ideal 🎾\n\nSou ${A.nome} e fiz o teste da raquete no seu site.\n• Meu perfil: ${P.n}\n• Categoria: ${A.categoria}\n• Joga há: ${A.tempo}\n• Frequência: ${A.freq}\n• Torneios: ${A.torneio}\n• Desconforto: ${A.dor}`;
   irWhats(msg,'quiz',A.categoria,P.n);
 })();
 </script>
