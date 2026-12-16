@@ -148,13 +148,13 @@ def li(items):
 
 FAQ = [
  ("A Vanessa vende raquetes?","Não. A Vanessa oferece uma consultoria técnica e independente para ajudar você a escolher uma raquete mais adequada antes de comprar em uma loja."),
- ("A consultoria é gratuita?","Não. Trata-se de um atendimento profissional, individual e pago. O investimento e os horários disponíveis são informados ao final da pré-avaliação e no WhatsApp."),
+ ("A consultoria é gratuita?","Não. Trata-se de um atendimento profissional, individual e pago. O investimento e os horários disponíveis são informados no WhatsApp."),
  ("Como funciona a consultoria?","O atendimento acontece por videochamada e dura entre 30 e 45 minutos. Durante a conversa, a Vanessa analisa seu nível, estilo de jogo, objetivos, dificuldades e preferências."),
  ("Preciso já ter algum modelo em mente?","Não. A consultoria é indicada tanto para quem já está comparando modelos quanto para quem ainda não sabe por onde começar."),
  ("A consultoria serve para iniciantes?","Sim. Ela pode ajudar quem está escolhendo a primeira raquete e também jogadores que querem trocar de modelo."),
  ("Receberei indicação de marcas e modelos?","Após analisar o seu perfil, a Vanessa poderá orientar características e modelos compatíveis com suas necessidades e faixa de investimento."),
  ("A consultoria substitui avaliação médica?","Não. A consultoria considera os desconfortos relatados para orientar a escolha da raquete, mas não substitui avaliação médica ou fisioterapêutica."),
- ("Como conheço o investimento e os horários?","Faça a pré-avaliação rápida: o investimento aparece no final e você continua pelo WhatsApp para ver os horários disponíveis."),
+ ("Como conheço o investimento e os horários?","Faça o teste da raquete (leva 1 minuto) e continue pelo WhatsApp: lá a Vanessa informa o investimento e os horários disponíveis."),
 ]
 
 def home_seo():
@@ -201,7 +201,7 @@ def home_seo():
 HOME_BODY = f"""
 <header class="top"><div class="wrap">
   <div class="brand">Vanessa Kreitchmann<small>Consultoria personalizada de raquetes</small></div>
-  <a class="btn" href="/diagnostico/" data-cta="header">Pré-avaliação</a>
+  <a class="btn" href="/quiz/" data-cta="header">Teste da raquete</a>
 </div></header>
 
 <section class="hero"><div class="wrap grid">
@@ -209,12 +209,12 @@ HOME_BODY = f"""
     <span class="pill">Especialista em raquetes de Beach Tennis</span>
     <h1>Escolha a raquete certa. <em>Jogue com mais conforto.</em> Evolua de verdade.</h1>
     <p class="lead"><b>Consultoria individual</b> por <b>videochamada com duração entre 30 e 45 minutos</b> para ajudar você a escolher uma raquete adequada ao seu nível, estilo de jogo e objetivos — antes de investir no modelo errado. A Vanessa não vende raquetes: a recomendação é técnica, personalizada e independente.</p>
-    <div class="cta"><a class="btn" href="/diagnostico/" data-cta="hero">Fazer pré-avaliação {ARROW}</a></div>
-    <p class="note">Leva menos de 1 minuto • Investimento informado ao final da pré-avaliação • Horários pelo WhatsApp</p>
+    <div class="cta"><a class="btn" href="/quiz/" data-cta="hero">Descobrir minha raquete ideal {ARROW}</a></div>
+    <p class="note">Leva menos de 1 minuto • Investimento e horários pelo WhatsApp</p>
     <div class="stats"><div><b>80.000+</b><span>Consultorias realizadas</span></div><div><b>12+</b><span>Anos de experiência</span></div><div><b>50+</b><span>Marcas atendidas</span></div></div>
   </div>
   <div class="video" id="video"><img src="/img/vanessa-hero-2.jpg" alt="Vanessa Kreitchmann com raquetes de beach tennis" loading="eager"><button aria-label="Assistir vídeo"><svg width="30" height="30" viewBox="0 0 24 24" fill="#121212"><path d="M8 5v14l11-7z"/></svg></button></div>
-  <div class="cta-mob"><a class="btn" href="/diagnostico/" data-cta="hero_video">Fazer pré-avaliação {ARROW}</a></div>
+  <div class="cta-mob"><a class="btn" href="/quiz/" data-cta="hero_video">Descobrir minha raquete ideal {ARROW}</a></div>
 </div></section>
 
 <section class="s alt"><div class="wrap two">
@@ -282,17 +282,16 @@ HOME_BODY = f"""
   <h2>Você pode continuar tentando acertar sozinho…</h2>
   <p class="body">Ou garantir agora a orientação de quem mais entende do assunto no Brasil.</p>
   <div class="strip">{''.join(f'<img src="/img/vanessa-social-{i}.jpg" alt="" loading="lazy">' for i in range(1,6))}</div>
-  <a class="btn" href="/diagnostico/" data-cta="final">Fazer minha pré-avaliação {ARROW}</a>
-  <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">Consultoria individual e paga por videochamada • Investimento informado ao final da pré-avaliação • Atendimento com horários limitados por semana</p>
+  <a class="btn" href="/quiz/" data-cta="final">Descobrir minha raquete ideal {ARROW}</a>
+  <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">Consultoria individual e paga por videochamada • Investimento informado no WhatsApp • Atendimento com horários limitados por semana</p>
 </div></section>
 
 <footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a> · <a href="/privacidade/">Política de privacidade</a></div></footer>
 
-<a class="wa-float" href="/diagnostico/" aria-label="Falar com a Vanessa" data-cta="flutuante">{WA_SVG}</a>
 
 <script>
-// Leva as UTMs da página para a pré-avaliação
-(function(){{var q=location.search;if(!q)return;document.querySelectorAll('a[href^="/diagnostico"]').forEach(function(a){{a.href=a.getAttribute('href')+q}})}})();
+// Leva as UTMs da página para o teste da raquete
+(function(){{var q=location.search;if(!q)return;document.querySelectorAll('a[href^="/quiz"]').forEach(function(a){{a.href=a.getAttribute('href')+q}})}})();
 // Vídeo: a foto fica na tela até o vídeo realmente tocar (sem tela preta); começa mudo e o botão liga o som
 (function(){{var v=document.getElementById('video'),ID='yCP5Tn0pbfE',poster=v.querySelector('img'),play=v.querySelector('button');
 function monta(mudo){{var antigo=v.querySelector('iframe');if(antigo)antigo.remove();var b=v.querySelector('.som');if(b)b.remove();
