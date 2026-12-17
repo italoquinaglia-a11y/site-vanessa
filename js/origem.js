@@ -88,10 +88,26 @@
     } catch (e) { return {}; }
   }
 
+  // Mapa nome do anúncio -> página com a capa do vídeo (js/videos.js, gerado por videos.py).
+  try { var sv = document.createElement('script'); sv.src = '/js/videos.js'; sv.async = true; (document.head || document.documentElement).appendChild(sv); } catch (e) {}
+  // Link da capa do vídeo do anúncio: o WhatsApp mostra a prévia e a Vanessa vê de qual vídeo a pessoa veio.
+  function linkVideo() {
+    try {
+      var nome = String(detalhe().utm_content || '');
+      var m = window.VK_VIDEOS || {}, n = nome && (m[nome] || m[nome.slice(0, 100)]);
+      if (!n && nome) { for (var k in m) { if (k.slice(0, 100) === nome) { n = m[k]; break; } } }
+      return n ? 'https://vanessakreitchmann.com.br/v/' + n + '/' : '';
+    } catch (e) { return ''; }
+  }
+
   window.VK = {
     detalhe: detalhe,
+    linkVideo: linkVideo,
     origem: function () { return atual.nome || 'site'; },
-    saudacao: function () { return 'Olá, vim pelo ' + (atual.nome || 'site') + '!'; },
+    saudacao: function () {
+      var v = linkVideo();
+      return 'Olá, vim pelo ' + (atual.nome || 'site') + '!' + (v ? '\nVi este vídeo: ' + v + '\n' : '');
+    },
     // true quando a pessoa chegou por anúncio do Google ou do YouTube
     veioDoGoogle: function () { return !!atual.google; },
     telValido: function (t) { return !!telE164(t); },
