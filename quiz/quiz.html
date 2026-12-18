@@ -54,9 +54,9 @@ try{new ResizeObserver(()=>{chat.scrollTop=chat.scrollHeight}).observe(chat)}cat
 async function say(html){
   st.textContent="digitando…";
   const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';chat.appendChild(t);scroll();
-  await wait(Math.min(400+html.replace(/<[^>]+>/g,'').length*9,1200));
+  await wait(Math.min(260+html.replace(/<[^>]+>/g,'').length*6,820));
   t.remove();st.textContent="Online agora";
-  chat.querySelectorAll('.ln.last').forEach(x=>x.classList.remove('last'));const l=document.createElement('div');l.className='ln last';l.innerHTML='<div class="mini"><img src="/img/vanessa-perfil.jpg" alt=""></div>';const m=document.createElement('div');m.className='m v';m.innerHTML=html;l.appendChild(m);chat.appendChild(l);scroll();await wait(220);
+  chat.querySelectorAll('.ln.last').forEach(x=>x.classList.remove('last'));const l=document.createElement('div');l.className='ln last';l.innerHTML='<div class="mini"><img src="/img/vanessa-perfil.jpg" alt=""></div>';const m=document.createElement('div');m.className='m v';m.innerHTML=html;l.appendChild(m);chat.appendChild(l);scroll();await wait(160);
 }
 function me(text){const m=document.createElement('div');m.className='m u';m.textContent=text;chat.appendChild(m);scroll()}
 function choose(opts){return new Promise(res=>{reply.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=o;b.onclick=()=>{reply.innerHTML='';me(o);res(o)};reply.appendChild(b)});scroll()})}
@@ -79,7 +79,7 @@ function enviarContato(etapa){
   try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
-  await say("E qual o seu <b>WhatsApp com DDD</b>? Se a gente se desencontrar aqui, eu te chamo por lá 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre este teste. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
+  await say("E qual o seu <b>WhatsApp com DDD</b> pra eu liberar seu resultado e te chamar por lá se precisar? 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre este teste. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
   if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD?");t=await askTel("(11) 99999-9999");}
   return telOk(t)?t:'';
@@ -119,9 +119,7 @@ function perfil(){
 }
 
 // Atalho (Ítalo, 16/12/2026): quem não quer responder as perguntas chama direto no WhatsApp, sem perder o lead.
-async function querQuizOuWhats(pagina){
-  const r=await choose(["Bora, quero fazer","Prefiro chamar no WhatsApp"]);
-  if(r!=="Prefiro chamar no WhatsApp")return true;
+async function pularParaWhats(pagina){
   passo("quiz_pulou_whats");
   await say("Claro! Te levando pro meu WhatsApp agora 💛");
   const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(V.saudacao()+" Quero saber mais sobre a consultoria para escolha da raquete ideal 🎾")}`;
@@ -131,30 +129,19 @@ async function querQuizOuWhats(pagina){
   scroll();
   document.getElementById('wa').onclick=marcar;
   setTimeout(()=>{marcar();setTimeout(()=>{location.href=url},350)},1200);
-  return false;
 }
 
 (async()=>{
-  await wait(400);
-  await say("Oi! Aqui é a Vanessa 👋🎾");
-  await say("Já são <b>mais de 80 mil consultorias realizadas</b>, com atletas de <b>mais de 12 países</b> 🌎");
-  await say("E já participei do lançamento de <b>mais de 50 marcas</b> no mercado. Então eu conheço raquete por dentro 🏆");
-  await say("E não, eu <b>não vendo raquete</b> 😉 Te ajudo a escolher a certa.");
-  await say("Bora ver se a sua <b>combina com o seu jogo</b>? São poucas perguntas rapidinhas. Se preferir, me chama direto no WhatsApp.");
+  await wait(220);
+  await say("Oi! Aqui é a Vanessa 👋🎾 Já ajudei <b>mais de 80 mil atletas</b> a escolher a raquete certa — e eu <b>não vendo raquete</b>.");
+  await say("Em menos de 1 minuto descubro o perfil ideal pro seu jogo. Qual a sua <b>categoria</b> hoje?");
   try{fbq('track','ViewContent',{content_name:'quiz_inicio'})}catch(e){}
   passo("quiz_inicio");
-  if(!(await querQuizOuWhats('quiz')))return;
-  await say("Primeiro: como você se chama?");
-  A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";
-  passo("quiz_nome");
-  A.tel=await pedirWhats();
-  passo("quiz_whats");
-  enviarContato('quiz');
-  await say(`Prazer, ${A.nome}! Vamos lá.`);
-  await say("Qual a sua <b>categoria</b> hoje?");
-  A.categoria=await choose(["Iniciante","D","C","B","A / Pro"]);
-  await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
+  const cat=await choose(["Iniciante","D","C","B","A / Pro","Prefiro chamar no WhatsApp"]);
+  if(cat==="Prefiro chamar no WhatsApp"){await pularParaWhats('quiz');return;}
+  A.categoria=cat;
   passo("quiz_categoria",A.categoria);
+  await say(A.categoria==="Iniciante"?"Que bom que tá começando! É a melhor hora pra acertar a raquete 😉":`Boa! Categoria ${A.categoria} 💪`);
   await say("Há quanto tempo você joga beach tennis?");
   A.tempo=await choose(["Menos de 6 meses","6 meses a 1 ano","1 a 2 anos","Mais de 2 anos"]);
   passo("quiz_tempo",A.tempo);
@@ -164,11 +151,18 @@ async function querQuizOuWhats(pagina){
   await say("E torneio, você disputa?");
   A.torneio=await choose(["Sim, com frequência","De vez em quando","Ainda não, mas quero","Não tenho interesse"]);
   passo("quiz_torneio",A.torneio);
-  leadQualificado();
   await say("Você sente algum <b>desconforto</b> depois de jogar?");
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   if(A.dor!=="Não sinto nada")await say(`Hum, ${A.dor.toLowerCase()}… é o que eu mais escuto nas consultorias.`);
   passo("quiz_dor",A.dor);
+  await say("Perfeito! Já montei o perfil da raquete ideal pra você 🎾");
+  await say("Pra eu liberar seu resultado: como você se chama?");
+  A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";
+  passo("quiz_nome");
+  A.tel=await pedirWhats();
+  passo("quiz_whats");
+  enviarContato('quiz');
+  leadQualificado();
   const P=perfil();
   track('Lead',{content_category:A.categoria,content_name:P.n});
   if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
