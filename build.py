@@ -3,6 +3,7 @@ Uso: python3 build.py   → escreve os HTML na própria pasta.
 """
 import json
 from pathlib import Path
+from blog_posts import DATE_PUB, POSTS
 
 ROOT = Path(__file__).parent
 WA = "555189418635"
@@ -200,8 +201,11 @@ def home_seo():
 
 HOME_BODY = f"""
 <header class="top"><div class="wrap">
-  <div class="brand">Vanessa Kreitchmann<small>Consultoria personalizada de raquetes</small></div>
-  <a class="btn" href="/quiz/" data-cta="header">Teste da raquete</a>
+  <a class="brand" href="/" style="text-decoration:none">Vanessa Kreitchmann<small>Consultoria personalizada de raquetes</small></a>
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="/blog/" style="font-size:14px;font-weight:600;color:#ffffffcc;text-decoration:none">Guias</a>
+    <a class="btn" href="/quiz/" data-cta="header">Teste da raquete</a>
+  </div>
 </div></header>
 
 <section class="hero"><div class="wrap grid">
@@ -286,7 +290,7 @@ HOME_BODY = f"""
   <p class="note" style="color:#ffffff73;font-size:13px;margin-top:14px">Consultoria individual e paga por videochamada • Investimento informado no WhatsApp • Atendimento com horários limitados por semana</p>
 </div></section>
 
-<footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a> · <a href="/privacidade/">Política de privacidade</a></div></footer>
+<footer><div class="wrap">© Vanessa Kreitchmann · Consultoria de raquetes de Beach Tennis · <a href="/blog/">Guias de raquetes</a> · <a href="https://www.instagram.com/vankreitchmann/" target="_blank" rel="noopener">@vankreitchmann</a> · <a href="/privacidade/">Política de privacidade</a></div></footer>
 
 
 <script>
@@ -413,6 +417,7 @@ LINKS_BODY = """
   <a class="b pri" href="/quiz/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
   <a class="b wa" id="lk-wa" href="https://api.whatsapp.com/send?phone=""" + WA_BIO + """&text=Ol%C3%A1%2C%20Vanessa!%20Vim%20pelo%20teu%20Instagram%20e%20quero%20saber%20da%20consultoria" data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>
   <a class="b" href="/?utm_source=instagram&utm_medium=bio" data-ev="site">Como funciona a consultoria</a>
+  <a class="b" href="/blog/?utm_source=instagram&utm_medium=bio" data-ev="blog">Guias sobre raquetes<span class="mini">peso, balance, carbono e dor no cotovelo</span></a>
   <a class="b" href="https://www.mercadolivre.com.br/social/vanessakreitchmann" target="_blank" rel="noopener" data-ev="loja">VK Store<span class="mini">produtos aprovados por mim</span></a>
   <div class="soc">
     <a href="https://instagram.com/vankreitchmann/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.3-.4-.4-.8-.6-1.3-.8-.4-.2-1-.3-2.1-.4C15.5 4 15.1 4 12 4zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8.1a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm6.2-8.3a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg></a>
@@ -440,6 +445,265 @@ LINKS_HEAD = """<link rel="canonical" href="https://vanessakreitchmann.com.br/li
 <meta property="og:url" content="https://vanessakreitchmann.com.br/links/"><meta property="og:site_name" content="Vanessa Kreitchmann"><meta property="og:locale" content="pt_BR">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://vanessakreitchmann.com.br/links/","mainEntity":{"@type":"Person","name":"Vanessa Kreitchmann","jobTitle":"Especialista em raquetes de beach tennis","description":"Consultoria personalizada para escolher a raquete ideal de beach tennis. Mais de 90 mil consultorias realizadas.","image":"https://vanessakreitchmann.com.br/img/vanessa-perfil.jpg","url":"https://vanessakreitchmann.com.br/","sameAs":["https://instagram.com/vankreitchmann/","https://www.youtube.com/@vankreitchmann5555","https://www.facebook.com/vanessakreitchmann","https://www.mercadolivre.com.br/social/vanessakreitchmann"]}}</script>"""
 
+# ---------------------------------------------------------------- BLOG (SEO + GEO)
+BLOG_CSS = """
+header.top{position:sticky;top:0;z-index:30;background:#121212e6;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff12}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;text-decoration:none}
+.brand small{display:block;font-weight:500;letter-spacing:0;text-transform:none;opacity:.6;font-family:Inter,sans-serif}
+header .btn{padding:10px 16px;font-size:14px;white-space:nowrap}
+.bnav{display:flex;align-items:center;gap:14px}
+.bnav a.lk-nav{font-size:14px;font-weight:600;color:#ffffffcc;text-decoration:none}
+.bnav a.lk-nav:hover{color:var(--gold)}
+.bhero{padding:48px 0 28px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.bhero h1{font-size:clamp(28px,5vw,44px);font-weight:800;margin-bottom:14px}
+.bhero p{color:#ffffffc4;font-size:17px;max-width:720px}
+.bgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:12px 0 48px}
+.bcard{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid #ffffff14;border-radius:16px;padding:24px;text-decoration:none;transition:border-color .2s,transform .15s}
+.bcard:hover{border-color:#e8d94a66;transform:translateY(-2px)}
+.bmeta{display:flex;gap:10px;align-items:center;font-size:12px;color:#ffffff99}
+.btag{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.bcard h2{font-size:20px;font-weight:700;color:#fff;line-height:1.25}
+.bcard p{font-size:14.5px;color:#ffffffb8;flex:1}
+.bcard .more{color:var(--gold);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px;margin-top:4px}
+.art{max-width:780px;margin:0 auto;padding:32px 20px 64px}
+.crumb{font-size:13px;color:#ffffff88;margin-bottom:18px}
+.crumb a{color:#ffffffb8;text-decoration:none}
+.crumb a:hover{color:var(--gold)}
+.art h1{font-size:clamp(26px,4.5vw,40px);font-weight:800;margin:10px 0 14px}
+.art .sub{font-size:17px;color:#ffffffc4;margin-bottom:22px}
+.byline{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12;margin-bottom:26px;font-size:13.5px;color:#ffffffaa}
+.byline img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 20%}
+.byline b{color:#fff;display:block;font-size:14.5px}
+.tldr{background:#1b1a12;border:1px solid #e8d94a55;border-left:4px solid var(--gold);border-radius:14px;padding:20px 22px;margin:0 0 26px}
+.tldr b.lbl{display:block;color:var(--gold);font-size:12px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px;font-family:Montserrat,sans-serif}
+.tldr p{color:#f5f5f5;font-size:15.5px;line-height:1.6}
+.med{background:#1c1c1c;border:1px solid #ffffff1f;border-radius:12px;padding:14px 16px;font-size:13px;color:#ffffffb0;margin-bottom:24px}
+.art h2{font-size:clamp(21px,3vw,27px);font-weight:800;margin:34px 0 12px;color:#fff}
+.art p.p{font-size:16px;color:#ffffffcf;margin-bottom:14px;line-height:1.7}
+.art p.p b{color:#fff}
+.twrap{overflow-x:auto;margin:22px 0 28px;border-radius:14px;border:1px solid #ffffff18}
+table.bt{width:100%;border-collapse:collapse;background:var(--card);font-size:14.5px;min-width:520px}
+table.bt th{text-align:left;padding:13px 15px;background:#222;color:var(--gold);font-family:Montserrat,sans-serif;font-size:13px;font-weight:700;border-bottom:1px solid #ffffff18}
+table.bt td{padding:12px 15px;border-bottom:1px solid #ffffff10;color:#ffffffd6;vertical-align:top}
+table.bt tr:last-child td{border-bottom:0}
+.cta-box{background:linear-gradient(135deg,#1d1c14,#181818);border:1px solid #e8d94a55;border-radius:18px;padding:26px 24px;margin:34px 0;text-align:left}
+.cta-box h3{font-size:21px;font-weight:800;margin-bottom:8px}
+.cta-box p{color:#ffffffc4;font-size:15px;margin-bottom:18px}
+.cta-box .btn{font-size:15px;padding:14px 22px}
+details{background:var(--card);border:1px solid #ffffff14;border-radius:14px;padding:16px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--gold);font-size:21px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:#ffffffb8;margin-top:10px;font-size:14.5px;line-height:1.6}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.rel a{background:var(--card);border:1px solid #ffffff14;border-radius:14px;padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.rel a:hover{border-color:#e8d94a66}
+.rel b{font-family:Montserrat,sans-serif;font-size:14.5px;color:#fff;line-height:1.3}
+.rel span{font-size:12px;color:var(--gold);font-weight:600}
+footer{padding:30px 0 60px;color:#ffffff66;font-size:13px;text-align:center;border-top:1px solid #ffffff10}
+@media(max-width:760px){.bgrid,.rel{grid-template-columns:1fr}.bnav a.lk-nav{display:none}.art{padding:24px 16px 56px}.cta-box .btn{width:100%}}
+"""
+
+BLOG_HEADER = f"""
+<header class="top"><div class="wrap">
+  <a class="brand" href="/">Vanessa Kreitchmann<small>Consultoria personalizada de raquetes</small></a>
+  <div class="bnav">
+    <a class="lk-nav" href="/blog/">Guias</a>
+    <a class="lk-nav" href="/">Consultoria</a>
+    <a class="btn" href="/quiz/?utm_source=blog&utm_medium=seo&utm_campaign=header">Teste da raquete</a>
+  </div>
+</div></header>"""
+
+BLOG_FOOTER = '<footer><div class="wrap">© Vanessa Kreitchmann · Consultoria técnica e independente de raquetes de Beach Tennis · <a href="/">Início</a> · <a href="/blog/">Guias</a> · <a href="/privacidade/">Privacidade</a></div></footer>'
+
+def render_blog_index():
+    cards = "".join(
+        f'<a class="bcard" href="/blog/{p["slug"]}/">'
+        f'<div class="bmeta"><span class="btag">{p["tag"]}</span><span>·</span><span>{p["tempo"]}</span></div>'
+        f'<h2>{p["title"]}</h2><p>{p["desc"]}</p>'
+        f'<span class="more">Ler guia completo {ARROW}</span></a>'
+        for p in POSTS
+    )
+    body = f"""{BLOG_HEADER}
+<main class="wrap">
+  <section class="bhero">
+    <p class="eyebrow">Guias técnicos de Beach Tennis</p>
+    <h1>Tudo o que você precisa saber antes de escolher sua raquete</h1>
+    <p>Conteúdo técnico e independente feito a partir de mais de 80 mil consultorias realizadas. Sem vínculo com venda de marcas — foco total no que funciona para o seu jogo e protege o seu braço.</p>
+  </section>
+  <section class="bgrid">{cards}</section>
+  <section class="cta-box" style="margin-bottom:56px">
+    <h3>Quer descobrir o perfil de raquete ideal para o seu jogo em 1 minuto?</h3>
+    <p>Responda 5 perguntas rápidas sobre sua categoria, frequência semanal e conforto em quadra.</p>
+    <a class="btn" href="/quiz/?utm_source=blog&utm_medium=seo&utm_campaign=blog_index">Fazer teste da raquete agora {ARROW}</a>
+  </section>
+</main>
+{BLOG_FOOTER}"""
+    schema = {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "name": "Guias de Raquetes de Beach Tennis | Vanessa Kreitchmann",
+        "url": f"{SITE_URL}/blog/",
+        "description": "Guias técnicos e independentes sobre escolha de raquete de Beach Tennis, peso, balance, carbono 3K/12K/18K e conforto para o braço.",
+        "author": {"@type": "Person", "name": "Vanessa Kreitchmann", "url": f"{SITE_URL}/"},
+        "blogPost": [
+            {"@type": "BlogPosting", "headline": p["title"], "url": f"{SITE_URL}/blog/{p['slug']}/", "datePublished": DATE_PUB}
+            for p in POSTS
+        ],
+    }
+    head = (f'<link rel="canonical" href="{SITE_URL}/blog/">\n'
+            f'<meta property="og:url" content="{SITE_URL}/blog/">\n'
+            f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("<", r"\\u003c")}</script>')
+    return page("Guias de Raquetes de Beach Tennis | Vanessa Kreitchmann",
+                "Guias técnicos e independentes para escolher raquete de Beach Tennis: categoria, peso, balance, carbono 3K/12K/18K e prevenção de dor no cotovelo.",
+                body, BLOG_CSS, extra_head=head, saida=True)
+
+def render_blog_post(p, by_slug):
+    quiz_url = f'/quiz/?utm_source=blog&utm_medium=seo&utm_campaign={p["slug"]}'
+    t = p["tabela"]
+    thead = "".join(f"<th>{c}</th>" for c in t["cols"])
+    tbody = "".join("<tr>" + "".join(f"<td>{cell}</td>" for cell in row) + "</tr>" for row in t["rows"])
+    med = f'<div class="med">{p["aviso_medico"]}</div>' if p.get("aviso_medico") else ""
+    secs_html = []
+    for idx, (h2, paras) in enumerate(p["secoes"]):
+        secs_html.append(f"<h2>{h2}</h2>" + "".join(f'<p class="p">{para}</p>' for para in paras))
+        if idx == 0:
+            secs_html.append(
+                f'<div class="cta-box"><h3>Quer saber qual configuração combina com o seu jogo?</h3>'
+                f'<p>Faça o teste gratuito de 1 minuto da Vanessa Kreitchmann — sem venda de marca, 100% focado no seu perfil.</p>'
+                f'<a class="btn" href="{quiz_url}">Descobrir minha raquete ideal {ARROW}</a></div>'
+            )
+    faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in p["faq"])
+    rel_html = "".join(
+        f'<a href="/blog/{slug}/"><span>{by_slug[slug]["tag"]}</span><b>{by_slug[slug]["title"]}</b></a>'
+        for slug in p["relacionados"] if slug in by_slug
+    )
+    body = f"""{BLOG_HEADER}
+<article class="art">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/">Início</a> › <a href="/blog/">Guias</a> › <span>{p["tag"]}</span></nav>
+  <div class="bmeta"><span class="btag">{p["tag"]}</span><span>·</span><span>{p["tempo"]}</span><span>·</span><span>Atualizado em 18/12/2026</span></div>
+  <h1>{p["title"]}</h1>
+  <p class="sub">{p["desc"]}</p>
+  <div class="byline">
+    <img src="/img/vanessa-perfil.jpg" alt="Vanessa Kreitchmann" width="42" height="42">
+    <div><b>Vanessa Kreitchmann</b>Especialista e desenvolvedora de raquetes de Beach Tennis · +80 mil consultorias</div>
+  </div>
+  <div class="tldr"><b class="lbl">Resumo rápido</b><p>{p["resumo"]}</p></div>
+  {med}
+  <div class="twrap"><table class="bt"><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>
+  {"".join(secs_html)}
+  <h2>Perguntas frequentes</h2>
+  {faq_html}
+  <div class="cta-box">
+    <h3>Não compre sua próxima raquete no escuro</h3>
+    <p>A Vanessa não vende raquetes: a consultoria individual por videochamada analisa seu nível, estilo, frequência e conforto para orientar a escolha certa antes de investir.</p>
+    <a class="btn" href="{quiz_url}">Fazer o teste da raquete (1 min) {ARROW}</a>
+  </div>
+  <h2>Continue lendo</h2>
+  <div class="rel">{rel_html}</div>
+</article>
+{BLOG_FOOTER}"""
+    url = f"{SITE_URL}/blog/{p['slug']}/"
+    schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": p["title"],
+                "description": p["desc"],
+                "image": OG_IMG,
+                "datePublished": DATE_PUB,
+                "dateModified": DATE_PUB,
+                "inLanguage": "pt-BR",
+                "mainEntityOfPage": url,
+                "author": {"@type": "Person", "name": "Vanessa Kreitchmann", "url": f"{SITE_URL}/"},
+                "publisher": {"@type": "Person", "name": "Vanessa Kreitchmann", "url": f"{SITE_URL}/"},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Início", "item": f"{SITE_URL}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Guias", "item": f"{SITE_URL}/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": p["title"], "item": url},
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in p["faq"]
+                ],
+            },
+        ],
+    }
+    head = (f'<link rel="canonical" href="{url}">\n'
+            f'<meta property="og:url" content="{url}"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR">\n'
+            f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False).replace("<", r"\\u003c")}</script>')
+    return page(p["meta_title"], p["desc"], body, BLOG_CSS, extra_head=head, saida=True)
+
+def build_sitemap():
+    urls = [f"{SITE_URL}/", f"{SITE_URL}/links/", f"{SITE_URL}/blog/"] + [f"{SITE_URL}/blog/{p['slug']}/" for p in POSTS]
+    items = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{DATE_PUB}</lastmod>\n  </url>" for u in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{items}\n</urlset>\n'
+
+def build_llms_txt():
+    guias = "\n".join(f"- [{p['title']}]({SITE_URL}/blog/{p['slug']}/): {p['desc']}" for p in POSTS)
+    faqs = "\n".join(f"- **{q}** {a}" for q, a in FAQ[:5])
+    return f"""# Vanessa Kreitchmann — Consultoria de Raquetes de Beach Tennis
+
+> Especialista e desenvolvedora de raquetes de Beach Tennis. Oferece consultoria técnica, individual e independente por videochamada (30 a 45 minutos) para ajudar jogadores de todos os níveis a escolherem a raquete ideal antes de comprar.
+
+## Credenciais e diferenciais
+- Mais de 80.000 consultorias individuais realizadas com atletas de mais de 12 países.
+- Participação direta no desenvolvimento e lançamento de mais de 50 marcas de raquetes no mercado.
+- **Independência total:** Vanessa Kreitchmann **não vende raquetes** — a recomendação é estritamente técnica, sem conflito de interesse comercial.
+- Foco em performance, controle, potência e prevenção de desconfortos mecânicos (como sobrecarga no cotovelo, ombro e punho). Nota: consultoria de equipamento não substitui avaliação médica ou fisioterapêutica.
+
+## Páginas principais
+- [Consultoria individual de raquetes e FAQ]({SITE_URL}/)
+- [Teste rápido da raquete ideal (1 minuto)]({SITE_URL}/quiz/)
+- [Guias técnicos de raquetes de Beach Tennis]({SITE_URL}/blog/)
+- [Links oficiais e redes sociais]({SITE_URL}/links/)
+
+## Guias técnicos publicados
+{guias}
+
+## Perguntas frequentes
+{faqs}
+
+## Contato e redes oficiais
+- Site oficial: {SITE_URL}/
+- Instagram: https://www.instagram.com/vankreitchmann/
+- YouTube: https://www.youtube.com/@vankreitchmann5555
+"""
+
+def build_robots_txt():
+    return f"""User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+
 def write(rel, html):
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -466,3 +730,11 @@ if __name__ == "__main__":
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
         quiz, "", robots="noindex", saida=True))
+    # Blog + SEO + GEO
+    by_slug = {p["slug"]: p for p in POSTS}
+    write("blog/index.html", render_blog_index())
+    for p in POSTS:
+        write(f"blog/{p['slug']}/index.html", render_blog_post(p, by_slug))
+    write("sitemap.xml", build_sitemap())
+    write("llms.txt", build_llms_txt())
+    write("robots.txt", build_robots_txt())
