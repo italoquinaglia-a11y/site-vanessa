@@ -75,11 +75,11 @@ const telOk=t=>{const d=String(t).replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,
 const FUNIL_URL=LEAD_URL.replace('/lead-site/','/funil-site/');
 function passo(e,v){try{fetch(FUNIL_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(v?{id:VISITA,e,v:String(v).slice(0,40)}:{id:VISITA,e})}).catch(()=>{})}catch(x){}}
 function enviarContato(etapa){
-  if(!VISITA||!A.tel||!A.nome)return;
-  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome,tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
+  if(!VISITA||!A.tel)return;
+  try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome||'Atleta',tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
-  await say("E qual o seu <b>WhatsApp com DDD</b> pra eu liberar seu resultado e te chamar por lá se precisar? 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre este teste. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
+  await say("Qual o seu <b>WhatsApp com DDD</b> pra eu liberar seu diagnóstico completo e te chamar por lá? 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
   if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD?");t=await askTel("(11) 99999-9999");}
   return telOk(t)?t:'';
@@ -111,11 +111,11 @@ function irWhats(msg,pagina,cat,nome){
 function perfil(){
   const dor=A.dor!=="Não sinto nada", ini=A.categoria==="Iniciante"||A.tempo==="Menos de 6 meses";
   const comp=A.torneio==="Sim, com frequência"||A.torneio==="De vez em quando", intenso=["3x","4x ou mais"].includes(A.freq.replace(' por semana',''));
-  if(dor) return {n:"Raquete pesando no braço",p:`Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias${intenso?', ainda mais em quem joga '+A.freq:''}. Muitas vezes tem a ver com peso, balance ou rigidez da raquete, e não com o seu jogo.`};
-  if(ini) return {n:"Primeira raquete",p:"Você está na melhor hora para acertar. A primeira raquete certa faz o jogo evoluir bem mais rápido e evita gastar duas vezes."};
-  if(comp) return {n:"Competidor(a) buscando o próximo nível",p:`Na categoria ${A.categoria}, com torneio no calendário, os detalhes do equipamento fazem diferença no resultado.`};
-  if(intenso) return {n:"Raquete pedindo ajuste para o seu ritmo",p:`Jogando ${A.freq}, peso e balance certos fazem diferença no fim do jogo e no braço.`};
-  return {n:"Ajuste fino no equipamento",p:"Com peso, balance e EVA alinhados ao seu estilo, dá pra ganhar controle e conforto."};
+  if(dor) return {n:"Raquete pesando no braço",previa:`Pelo desconforto no ${A.dor.toLowerCase()}, peso, balance e rigidez da raquete precisam ser ajustados pro seu braço.`,p:`Desconforto no ${A.dor.toLowerCase()} é o relato que eu mais escuto nas consultorias${intenso?', ainda mais em quem joga '+A.freq:''}. Muitas vezes tem a ver com peso, balance ou rigidez da raquete, e não com o seu jogo.`};
+  if(ini) return {n:"Primeira raquete",previa:"Como você está começando, acertar peso e EVA agora acelera sua evolução e evita gastar duas vezes.",p:"Você está na melhor hora para acertar. A primeira raquete certa faz o jogo evoluir bem mais rápido e evita gastar duas vezes."};
+  if(comp) return {n:"Competidor(a) buscando o próximo nível",previa:`Na categoria ${A.categoria} jogando torneios, o equilíbrio certo entre controle e potência muda o resultado em quadra.`,p:`Na categoria ${A.categoria}, com torneio no calendário, os detalhes do equipamento fazem diferença no resultado.`};
+  if(intenso) return {n:"Raquete pedindo ajuste para o seu ritmo",previa:`Jogando ${A.freq}, o balance e a absorção certos fazem diferença no seu ritmo e no braço.`,p:`Jogando ${A.freq}, peso e balance certos fazem diferença no fim do jogo e no braço.`};
+  return {n:"Ajuste fino no equipamento",previa:"Ajustar peso, balance e EVA ao seu jogo já traz mais controle e conforto em quadra.",p:"Com peso, balance e EVA alinhados ao seu estilo, dá pra ganhar controle e conforto."};
 }
 
 // Atalho (Ítalo, 16/12/2026): quem não quer responder as perguntas chama direto no WhatsApp, sem perder o lead.
@@ -155,23 +155,20 @@ async function pularParaWhats(pagina){
   A.dor=await choose(["Cotovelo","Ombro","Punho / mão","Outro lugar","Não sinto nada"]);
   if(A.dor!=="Não sinto nada")await say(`Hum, ${A.dor.toLowerCase()}… é o que eu mais escuto nas consultorias.`);
   passo("quiz_dor",A.dor);
-  await say("Perfeito! Já montei o perfil da raquete ideal pra você 🎾");
-  await say("Pra eu liberar seu resultado: como você se chama?");
-  A.nome=(await ask("Seu nome")).replace(/[<>&"]/g,'').trim().slice(0,60)||"Atleta";
-  passo("quiz_nome");
+  const P=perfil();
+  await say(`<b>Prévia do seu diagnóstico:</b> ${P.previa}`);
   A.tel=await pedirWhats();
-  passo("quiz_whats");
+  if(A.tel)passo("quiz_whats");
   enviarContato('quiz');
   leadQualificado();
-  const P=perfil();
   track('Lead',{content_category:A.categoria,content_name:P.n});
-  if(A.tel)V.leadGoogle(A.tel,A.nome);else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
-  await say(`Prontinho, ${A.nome}! Seu perfil é:<br><b>🎾 ${P.n}</b>`);
+  if(A.tel)V.leadGoogle(A.tel,'');else V.evento('generate_lead',{origem:V.origem?V.origem():'site'});
+  await say(`Prontinho! Seu perfil é:<br><b>🎾 ${P.n}</b>`);
   await say(P.p);
   await say("Na consultoria eu te digo <b>exatamente qual configuração é a certa pra você</b>.");
   passo("quiz_resultado");
   await say("Te levando pro meu WhatsApp agora, suas respostas já vão junto 💛");
-  const msg=`${V.saudacao()} Quero saber mais sobre a consultoria para escolha da raquete ideal 🎾\n\nSou ${A.nome} e fiz o teste da raquete no seu site.\n• Meu perfil: ${P.n}\n• Categoria: ${A.categoria}\n• Joga há: ${A.tempo}\n• Frequência: ${A.freq}\n• Torneios: ${A.torneio}\n• Desconforto: ${A.dor}`;
+  const msg=`${V.saudacao()} Quero saber mais sobre a consultoria para escolha da raquete ideal 🎾\n\nFiz a avaliação da raquete no seu site.\n• Meu perfil: ${P.n}\n• Categoria: ${A.categoria}\n• Joga há: ${A.tempo}\n• Frequência: ${A.freq}\n• Torneios: ${A.torneio}\n• Desconforto: ${A.dor}`;
   irWhats(msg,'quiz',A.categoria,P.n);
 })();
 </script>
