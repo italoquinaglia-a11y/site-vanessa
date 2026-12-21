@@ -415,7 +415,7 @@ LINKS_BODY = """
   <p class="sub">Especialista em raquetes de beach tennis</p>
   <p class="prova">+90 mil consultorias realizadas</p>
   <a class="b pri" href="/quiz/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
-  <a class="b wa" id="lk-wa" href="https://api.whatsapp.com/send?phone=""" + WA_BIO + """&text=Ol%C3%A1%2C%20Vanessa!%20Vim%20pelo%20teu%20Instagram%20e%20quero%20saber%20da%20consultoria" data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>
+  <a class="b wa" id="lk-wa" href="https://api.whatsapp.com/send?phone=""" + WA_BIO + """&text=Ol%C3%A1%2C%20Vanessa!%20Vim%20pelo%20teu%20Instagram%20(bio)%20e%20quero%20saber%20da%20consultoria" data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>
   <a class="b" href="/?utm_source=instagram&utm_medium=bio" data-ev="site">Como funciona a consultoria</a>
   <a class="b" href="/blog/?utm_source=instagram&utm_medium=bio" data-ev="blog">Guias sobre raquetes<span class="mini">peso, balance, carbono e dor no cotovelo</span></a>
   <a class="b" href="https://www.mercadolivre.com.br/social/vanessakreitchmann" target="_blank" rel="noopener" data-ev="loja">VK Store<span class="mini">produtos aprovados por mim</span></a>

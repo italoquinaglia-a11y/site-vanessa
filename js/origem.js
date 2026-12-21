@@ -104,9 +104,20 @@
     detalhe: detalhe,
     linkVideo: linkVideo,
     origem: function () { return atual.nome || 'site'; },
+    // Código curto de onde a pessoa clicou, para separar bio, site e anúncio no WhatsApp:
+    // "Olá, vim pelo Instagram (bio)!" / "(anúncio · quiz)". O "vim pelo X" do começo não muda.
+    ref: function () {
+      var p = location.pathname, pg = 'site';
+      if (/^\/links/.test(p)) pg = 'bio';
+      else if (/^\/quiz/.test(p)) pg = 'quiz';
+      else if (/^\/diagnostico/.test(p)) pg = 'pré-avaliação';
+      else if (/^\/conversa/.test(p)) pg = 'chat';
+      var d = detalhe(), pago = /cpc|paid|ads|pago/.test(String(d.utm_medium || '').toLowerCase()) || !!d.anuncio || !!d.gclid || !!d.gbraid || !!d.wbraid;
+      return (pago ? 'anúncio · ' : '') + pg;
+    },
     saudacao: function () {
       var v = linkVideo();
-      return 'Olá, vim pelo ' + (atual.nome || 'site') + '!' + (v ? '\nVi este vídeo: ' + v + '\n' : '');
+      return 'Olá, vim pelo ' + (atual.nome || 'site') + ' (' + window.VK.ref() + ')!' + (v ? '\nVi este vídeo: ' + v + '\n' : '');
     },
     // true quando a pessoa chegou por anúncio do Google ou do YouTube
     veioDoGoogle: function () { return !!atual.google; },
