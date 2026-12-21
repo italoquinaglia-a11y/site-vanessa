@@ -730,6 +730,10 @@ if __name__ == "__main__":
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
         quiz, "", robots="noindex", saida=True))
+    conversa = (ROOT / "conversa" / "chat_vendedor.html").read_text(encoding="utf-8")
+    write("conversa/index.html", page("Atendimento Consultoria | Vanessa Kreitchmann",
+        "Converse com a equipe da Vanessa Kreitchmann para escolher a raquete ideal pro seu beach tennis.",
+        conversa, "", pixel="4576865462560522", robots="noindex, nofollow", saida=False))
     # Blog + SEO + GEO
     by_slug = {p["slug"]: p for p in POSTS}
     write("blog/index.html", render_blog_index())
