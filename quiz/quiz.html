@@ -79,7 +79,7 @@ function enviarContato(etapa){
   try{fetch(LEAD_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:VISITA,etapa,nome:A.nome||'Atleta',tel:A.tel,consentimento:true,origem:V.origem?V.origem():'site',orig:V.detalhe?V.detalhe():{}})}).catch(()=>{})}catch(e){}
 }
 async function pedirWhats(){
-  await say("Qual o seu <b>WhatsApp com DDD</b> pra eu liberar seu diagnóstico completo e te chamar por lá? 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
+  await say("Seu perfil está pronto! Em qual <b>WhatsApp com DDD</b> eu mando o resultado e explico a consultoria, que é individual e paga? 😉<br><small style=\"opacity:.7\">Ao enviar, você autoriza a Vanessa a te chamar no WhatsApp sobre esta avaliação. <a href=\"/privacidade/\" target=\"_blank\" style=\"color:inherit\">Privacidade</a></small>");
   let t=await askTel("(11) 99999-9999");
   if(!telOk(t)){await say("Acho que faltou algum número 🤔 Pode mandar de novo com DDD?");t=await askTel("(11) 99999-9999");}
   return telOk(t)?t:'';
@@ -132,9 +132,8 @@ async function pularParaWhats(pagina){
 }
 
 (async()=>{
-  await wait(220);
-  await say("Oi! Aqui é a Vanessa 👋🎾 Já ajudei <b>mais de 80 mil atletas</b> a escolher a raquete certa — e eu <b>não vendo raquete</b>.");
-  await say("Em menos de 1 minuto descubro o perfil ideal pro seu jogo. Qual a sua <b>categoria</b> hoje?");
+  // Abertura curta (23/12/2026): uma mensagem só, com os botões já na tela. Antes eram duas e 84 de 151 saíam aqui.
+  await say("Oi! Aqui é a Vanessa 👋🎾 Em 1 minuto eu descubro o que a sua raquete precisa ter. Qual é a sua <b>categoria</b>?");
   try{fbq('track','ViewContent',{content_name:'quiz_inicio'})}catch(e){}
   passo("quiz_inicio");
   const cat=await choose(["Iniciante","D","C","B","A / Pro","Prefiro chamar no WhatsApp"]);

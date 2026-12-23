@@ -720,6 +720,10 @@ if __name__ == "__main__":
         PAG_BODY + PAG_SCRIPT, GRUPO_CSS, robots="noindex, nofollow"))
     write("privacidade/index.html", page("Política de Privacidade | Vanessa Kreitchmann", "Como tratamos seus dados.", PRIV_BODY, PRIV_CSS))
     write("404.html", page("Vanessa Kreitchmann", "Consultoria de raquetes.", NF_BODY, GRUPO_CSS, robots="noindex"))
+    # /consultoria/: endereço usado por anúncios antigos. Antes caía no 404 e ia para a home; agora abre o quiz (23/12/2026).
+    write("consultoria/index.html", page("Vanessa Kreitchmann", "Consultoria de raquetes.",
+        NF_BODY.replace("location.replace('/'+", "location.replace('/quiz/'+").replace('<a href="/">Ir para a página inicial', '<a href="/quiz/">Abrir o teste da raquete'),
+        GRUPO_CSS, robots="noindex"))
     chat = (ROOT / "diagnostico" / "chat.html").read_text(encoding="utf-8")
     write("diagnostico/index.html", page("Pré-avaliação da sua raquete | Vanessa Kreitchmann",
         "Responda 5 perguntas rápidas e receba a sua pré-avaliação no WhatsApp.",
