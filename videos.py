@@ -38,6 +38,7 @@ main{{max-width:420px;padding:24px;text-align:center}}
 img{{width:100%;border-radius:16px;background:#222;aspect-ratio:1/1;object-fit:cover}}
 a{{display:block;margin-top:18px;padding:14px 18px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;text-decoration:none}}
 </style>
+<script src="/js/medidor.js" defer></script>
 </head>
 <body>
 <main>

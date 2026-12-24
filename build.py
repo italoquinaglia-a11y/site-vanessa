@@ -57,6 +57,7 @@ def page(title, desc, body, css="", pixel="905228488881016", robots=None, extra_
 {tracking(pixel)}
 {extra_head}
 <style>{BASE_CSS}{css}</style>
+<script src="/js/medidor.js" defer></script>
 </head>
 <body>
 {GTM_NOSCRIPT}
