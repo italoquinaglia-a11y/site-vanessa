@@ -83,8 +83,8 @@ img{max-width:100%;display:block}
   <header class="vk-head">
     <img class="vk-av" src="/img/vanessa-hero.jpg" alt="Equipe Vanessa Kreitchmann" onerror="this.style.display='none'">
     <div>
-      <div class="vk-title">Equipe Vanessa Kreitchmann</div>
-      <div class="vk-sub"><span class="vk-dot"></span> online agora • consultoria de raquetes</div>
+      <div class="vk-title">Vanessa Kreitchmann</div>
+      <div class="vk-sub"><span class="vk-dot"></span> assistente virtual • responde na hora</div>
     </div>
   </header>
 
@@ -110,8 +110,8 @@ img{max-width:100%;display:block}
 <script>
 (function(){
   var API = 'https://centralgestao.liduares.com.br/api/publico/chat-vanessa';
-  var WA_FALLBACK = 'https://wa.me/555189418635?text=' + encodeURIComponent('Oi! Vim pelo chat do site da Vanessa e quero saber da consultoria de raquete.');
-  var PRIMEIRA = 'Oi! Sou da equipe da Vanessa Kreitchmann (mais de 80 mil atletas atendidos e desenvolvedora de raquetes para grandes marcas). Ela faz consultoria individual pra escolher a raquete certa pro teu jogo — a gente não vende raquetes. Qual teu nível hoje no beach tennis?';
+  var WA_FALLBACK = 'https://wa.me/555189418635?text=' + encodeURIComponent('Olá, vim pelo site! Quero saber da consultoria de raquete.');
+  var PRIMEIRA = 'Oi! Sou a assistente virtual da Vanessa Kreitchmann, que já atendeu mais de 80 mil atletas. Ela faz uma consultoria individual pra te ajudar a escolher a raquete certa pro teu jogo. Me conta: o que tu tá buscando hoje?';
 
   function uuidv4(){
     if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -168,7 +168,7 @@ img{max-width:100%;display:block}
       a.href = whatsappLink;
       a.target = '_blank';
       a.rel = 'noopener';
-      a.textContent = 'Chamar no WhatsApp da Vanessa';
+      a.textContent = 'Continuar no WhatsApp da Vanessa';
       div.appendChild(br);
       div.appendChild(a);
     }
@@ -181,7 +181,7 @@ img{max-width:100%;display:block}
   }
 
   function dispararEventos(eventos){
-    if(!Array.isArray(eventos) || typeof window.fbq !== 'function') return;
+    if(qs.get('teste') === '1' || !Array.isArray(eventos) || typeof window.fbq !== 'function') return;
     eventos.forEach(function(ev){
       try {
         var params = {};
@@ -196,7 +196,7 @@ img{max-width:100%;display:block}
   addBolha('e', PRIMEIRA);
   var chipsWrap = document.createElement('div');
   chipsWrap.className = 'vk-chips';
-  ['Iniciante', 'Nível D', 'Nível C', 'Nível B / A', 'Quanto custa?'].forEach(function(label){
+  ['Vou comprar uma raquete', 'Minha raquete incomoda o braço', 'Como funciona?', 'Quanto custa?'].forEach(function(label){
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'vk-chip';
@@ -258,7 +258,8 @@ img{max-width:100%;display:block}
       anexo_nome: anexo ? anexo.nome : '',
       fbp: lerCookie('_fbp'),
       fbc: lerCookie('_fbc'),
-      url: location.href
+      url: location.href,
+      teste: qs.get('teste') === '1'
     }, utm);
 
     try {
