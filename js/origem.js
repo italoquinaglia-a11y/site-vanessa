@@ -112,6 +112,7 @@
       else if (/^\/quiz/.test(p)) pg = 'quiz';
       else if (/^\/diagnostico/.test(p)) pg = 'pré-avaliação';
       else if (/^\/conversa/.test(p)) pg = 'chat';
+      else if (/^\/fechar/.test(p)) pg = 'página da consultoria';
       var d = detalhe(), pago = /cpc|paid|ads|pago/.test(String(d.utm_medium || '').toLowerCase()) || !!d.anuncio || !!d.gclid || !!d.gbraid || !!d.wbraid;
       return (pago ? 'anúncio · ' : '') + pg;
     },

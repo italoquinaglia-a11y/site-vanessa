@@ -739,6 +739,11 @@ if __name__ == "__main__":
     write("conversa/index.html", page("Atendimento Consultoria | Vanessa Kreitchmann",
         "Converse com a equipe da Vanessa Kreitchmann para escolher a raquete ideal pro seu beach tennis.",
         conversa, "", pixel="4576865462560522", robots="noindex, nofollow", saida=False))
+    # /fechar/: teste de venda direta (31/12/2026). Mostra preço, a pessoa escolhe pagamento e período e só então vai ao WhatsApp. Fora do menu e do Google.
+    venda = (ROOT / "fechar" / "venda.html").read_text(encoding="utf-8")
+    write("fechar/index.html", page("Consultoria de raquete | Vanessa Kreitchmann",
+        "Videochamada individual para escolher a raquete certa para o teu jogo.",
+        venda, "", pixel="4576865462560522", robots="noindex, nofollow", saida=False))
     # Blog + SEO + GEO
     by_slug = {p["slug"]: p for p in POSTS}
     write("blog/index.html", render_blog_index())

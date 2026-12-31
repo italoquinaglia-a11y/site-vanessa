@@ -1,0 +1,141 @@
+<style>
+body{padding-bottom:92px;font-size:17px}
+.v{max-width:1040px;margin:0 auto}
+.p{padding:0 20px}
+.v h1{font-size:clamp(33px,8.6vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+.v h2{font-size:clamp(25px,6vw,36px);font-weight:800;letter-spacing:-.02em;margin-bottom:16px;text-wrap:balance}
+.topo{display:grid}
+.topo .foto{height:min(38svh,360px);background:url(/img/venda-duas-raquetes.webp) 50% 62%/cover}
+.topo .txt{padding-top:22px}
+.topo .txt>p{color:#ffffffd0;margin-top:14px;max-width:34em}
+.preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 16px}
+.preco b{font:800 34px/1 Montserrat,sans-serif;color:var(--gold)}
+.preco span{color:#ffffffc0}
+.v .btn{width:100%;min-height:56px;font-size:17px}
+.bl{padding-top:60px}
+.duas{display:grid;gap:26px}
+.rec{list-style:none;border-top:1px solid #ffffff2b}
+.rec li{padding:15px 0;border-bottom:1px solid #ffffff2b}
+.rec b{display:block;font:700 18px/1.3 Montserrat,sans-serif}
+.rec span{color:#ffffffb8;font-size:16px}
+figure img{width:100%;height:auto;border-radius:6px;object-fit:cover}
+figcaption{color:#ffffffb8;font-size:15px;margin-top:10px}
+.quem{align-items:center!important}.quem p+p{margin-top:12px}.quem p{color:#ffffffd0}
+.fecha{background:var(--gold);color:#121212;margin-top:60px;padding:40px 0 44px;scroll-margin-top:0}
+.fecha .in{max-width:560px;margin:0 auto}
+fieldset{border:0;margin-top:22px}
+legend{font-weight:600;margin-bottom:10px}
+.ops{display:grid;gap:10px}.ops.tres{grid-template-columns:repeat(3,1fr)}
+.ops label{position:relative;display:block;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.ops span{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;padding:10px 16px;border:2px solid #12121255;border-radius:8px;font-weight:600}
+.ops.tres span{justify-content:center;padding:10px 6px}
+.ops input:checked+span{background:#121212;color:#fff;border-color:#121212}
+.ops input:focus-visible+span,.v a:focus-visible,.fixo a:focus-visible,summary:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
+.fecha .btn{background:#121212;color:#fff;margin-top:24px}
+.fecha .btn svg{width:22px;height:22px}
+.fecha .peq{font-size:15px;margin-top:14px}
+.erro{font-weight:600;margin-top:14px}.erro:empty{display:none}
+.per details{border-bottom:1px solid #ffffff2b;padding:16px 0}
+.per summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
+.per summary::-webkit-details-marker{display:none}
+.per summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+.per details[open] summary::after{content:"–"}
+.per details p{color:#ffffffc4;margin-top:8px}
+.pe{padding:44px 20px 10px;color:#ffffff99;font-size:14px;text-align:center}
+.fixo{position:fixed;inset:auto 0 0;background:#121212f5;border-top:1px solid #ffffff24;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;z-index:20;transition:transform .2s}
+.fixo.sai{transform:translateY(110%);visibility:hidden}
+.fixo div{font-size:13px;color:#ffffffc0;line-height:1.25;white-space:nowrap}.fixo div b{display:block;color:#fff;font:800 18px/1.2 Montserrat,sans-serif}
+.fixo .btn{flex:1;min-height:50px;padding:10px 12px;font-size:16px}
+@media(min-width:820px){body{padding-bottom:0}.fixo{display:none}
+.topo{grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;padding:44px 20px 0}.topo .foto{order:2;height:600px;border-radius:6px}.topo .txt{padding:0}
+.v .topo .btn{width:auto;padding:0 34px}.duas{grid-template-columns:1fr 1fr;gap:56px;align-items:start}.bl{padding-top:88px}.fecha{margin-top:88px;padding:64px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fixo{transition:none}}
+</style>
+<main class="v">
+  <section class="topo">
+    <div class="foto" role="img" aria-label="Vanessa Kreitchmann segurando duas raquetes de beach tennis"></div>
+    <div class="txt p">
+      <h1>Vai comprar raquete? Escolhe comigo antes.</h1>
+      <p>Consultoria individual por videochamada, de cerca de 45 minutos. Eu analiso o teu jogo e te digo qual raquete combina com ele.</p>
+      <div class="preco"><b>R$ 360</b><span>no Pix, ou R$ 375 em 2x no cartão</span></div>
+      <a class="btn" href="#fechar" data-ir>Quero a consultoria</a>
+    </div>
+  </section>
+
+  <section class="bl p duas">
+    <div>
+      <h2>O que está incluído</h2>
+      <ul class="rec">
+        <li><b>Análise do teu jogo</b><span>Nível, estilo, frequência, objetivos e se algo te incomoda.</span></li>
+        <li><b>As medidas certas para ti</b><span>Peso, equilíbrio (balance), espessura e materiais.</span></li>
+        <li><b>Os modelos que fazem sentido</b><span>Se a tua raquete já for boa para ti, eu também te digo.</span></li>
+        <li><b>Conferência antes do envio</b><span>Eu confirmo peso e balance com o lojista antes de a raquete sair.</span></li>
+        <li><b>Acompanhamento na adaptação</b><span>Pelo WhatsApp, depois que ela chegar.</span></li>
+      </ul>
+    </div>
+    <figure>
+      <img src="/img/venda-podio.webp" width="480" height="700" loading="lazy" alt="Dupla de clientes da consultoria com os troféus, atrás da placa de primeiro lugar" style="aspect-ratio:4/5;object-position:50% 40%">
+      <figcaption>Atletas que fizeram a consultoria, no pódio da categoria B.</figcaption>
+    </figure>
+  </section>
+
+  <section class="bl p duas quem">
+    <figure><img src="/img/venda-quadra.webp" width="800" height="826" loading="lazy" alt="Vanessa em quadra, em posição de espera com a raquete" style="aspect-ratio:1/1"></figure>
+    <div>
+      <h2>Prazer, Vanessa Kreitchmann</h2>
+      <p>Trabalho no desenvolvimento de raquetes para grandes marcas de beach tennis e já atendi mais de 80 mil atletas.</p>
+      <p>A melhor raquete do teu parceiro pode ser a pior para ti. Por isso eu começo pelo jogador, não pelo modelo.</p>
+    </div>
+  </section>
+</main>
+
+<section class="fecha" id="fechar">
+  <form class="in p" id="f" novalidate>
+    <h2 style="font-weight:800;font-size:clamp(26px,6.4vw,38px);letter-spacing:-.02em">Marca a tua consultoria</h2>
+    <fieldset><legend>Qual a melhor forma de pagar?</legend><div class="ops">
+      <label><input type="radio" name="pg" value="Pix, R$ 360" checked><span>Pix <b>R$ 360</b></span></label>
+      <label><input type="radio" name="pg" value="cartão, R$ 375 em 2x"><span>Cartão em 2x <b>R$ 375</b></span></label>
+    </div></fieldset>
+    <fieldset><legend>Qual período é melhor para ti?</legend><div class="ops tres">
+      <label><input type="radio" name="pe" value="manhã"><span>Manhã</span></label>
+      <label><input type="radio" name="pe" value="tarde"><span>Tarde</span></label>
+      <label><input type="radio" name="pe" value="noite"><span>Noite</span></label>
+    </div></fieldset>
+    <p class="erro" role="alert"></p>
+    <button class="btn" type="submit" style="width:100%;min-height:58px">Marcar pelo WhatsApp</button>
+    <p class="peq">O WhatsApp abre com a mensagem pronta. A minha equipe combina o dia contigo e passa o pagamento. Tens garantia de 100% de satisfação.</p>
+  </form>
+</section>
+
+<section class="bl p per" style="max-width:720px;margin:0 auto">
+  <h2 style="font-weight:800;font-size:clamp(25px,6vw,36px);letter-spacing:-.02em;margin-bottom:8px">Antes de marcar</h2>
+  <details><summary>Preciso já ter uma raquete?</summary><p>Não. Serve para a primeira raquete e para quem quer trocar.</p></details>
+  <details><summary>Preciso mandar vídeo jogando?</summary><p>Não é necessário. Se tiver um, ajuda.</p></details>
+  <details><summary>Atende a minha cidade?</summary><p>Sim. É por videochamada, de qualquer lugar.</p></details>
+  <details><summary>A raquete está incluída no valor?</summary><p>Não. O valor é da consultoria. A raquete é comprada à parte, depois de saber qual é a certa.</p></details>
+  <details><summary>Sinto dor quando jogo. Ajuda?</summary><p>Eu levo isso em conta na escolha da raquete, mas a consultoria não substitui médico nem fisioterapeuta.</p></details>
+</section>
+<footer class="pe">Vanessa Kreitchmann, consultoria de raquetes de beach tennis. <a href="/privacidade/">Privacidade</a></footer>
+<div class="fixo sai" id="fx"><div><b>R$ 360</b>no Pix</div><a class="btn" href="#fechar" data-ir>Quero a consultoria</a></div>
+<script>
+(function(){
+  var f=document.getElementById('f'),er=f.querySelector('.erro'),fx=document.getElementById('fx'),teste=/[?&]teste=1/.test(location.search);
+  function px(n,d){if(teste)return;try{fbq('track',n,d||{})}catch(e){}}
+  function ga(n,d){if(teste)return;try{gtag('event',n,d||{})}catch(e){}}
+  px('ViewContent',{content_name:'venda_direta'});
+  [].forEach.call(document.querySelectorAll('[data-ir]'),function(a){a.addEventListener('click',function(){ga('venda_quero')})});
+  // A barra de baixo só aparece quando nenhum outro botão de compra está na tela.
+  if('IntersectionObserver' in window){var vis={},o=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id||'topo']=e.isIntersecting});fx.classList.toggle('sai',!!(vis.topo||vis.fechar))});o.observe(document.querySelector('.topo .btn'));o.observe(document.getElementById('fechar'))}
+  f.addEventListener('change',function(){er.textContent=''});
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var pg=f.pg.value,pe=f.pe.value;
+    if(!pe){er.textContent='Escolhe um período: manhã, tarde ou noite.';f.pe[0].focus();return}
+    var s=window.VK?VK.saudacao():'Olá, vim pelo site!';
+    var t=s.trim()+'\nQuero fazer a consultoria.\n• Pagamento: '+pg+'\n• Melhor período: '+pe;
+    px('InitiateCheckout',{content_name:'venda_direta',value:/Pix/.test(pg)?360:375,currency:'BRL'});px('Contact',{content_name:'venda_direta'});ga('venda_whatsapp',{pagamento:/Pix/.test(pg)?'pix':'cartao',periodo:pe});
+    var u='https://wa.me/555189418635?text='+encodeURIComponent(t);setTimeout(function(){location.href=u},250);
+  });
+})();
+</script>
