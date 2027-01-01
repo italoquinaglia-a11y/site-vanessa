@@ -416,6 +416,7 @@ LINKS_BODY = """
   <p class="sub">Especialista em raquetes de beach tennis</p>
   <p class="prova">+90 mil consultorias realizadas</p>
   <a class="b pri" href="/quiz/?utm_source=instagram&utm_medium=bio" data-ev="quiz">Descubra a tua raquete ideal<span class="mini">teste de 1 minuto</span></a>
+  <a class="b" href="/raquete/?utm_source=instagram&utm_medium=bio" data-ev="raquete">Por qual raquete começar<span class="mini">5 perguntas e os meus reviews</span></a>
   <a class="b wa" id="lk-wa" href="https://api.whatsapp.com/send?phone=""" + WA_BIO + """&text=Ol%C3%A1%2C%20Vanessa!%20Vim%20pelo%20teu%20Instagram%20(bio)%20e%20quero%20saber%20da%20consultoria" data-ev="whatsapp">Agendar minha consultoria no WhatsApp</a>
   <a class="b" href="/?utm_source=instagram&utm_medium=bio" data-ev="site">Como funciona a consultoria</a>
   <a class="b" href="/blog/?utm_source=instagram&utm_medium=bio" data-ev="blog">Guias sobre raquetes<span class="mini">peso, balance, carbono e dor no cotovelo</span></a>
@@ -735,6 +736,9 @@ if __name__ == "__main__":
     write("quiz/index.html", page("Sua raquete combina com o seu jogo? | Vanessa Kreitchmann",
         "Teste rápido de 1 minuto: descubra seu perfil de jogo e o que pode estar te travando em quadra.",
         quiz, "", robots="noindex", saida=True))
+    # /raquete/: teste de 5 perguntas com o review dela e o botão da raquete (aprovado e no ar em 01/01/2027). O /quiz/ continua igual.
+    raquete = (ROOT / "raquete" / "fonte.html").read_text(encoding="utf-8")
+    write("raquete/index.html", raquete.replace("<!--rastreio-->", tracking("905228488881016")))
     conversa = (ROOT / "conversa" / "chat_vendedor.html").read_text(encoding="utf-8")
     write("conversa/index.html", page("Atendimento Consultoria | Vanessa Kreitchmann",
         "Converse com a equipe da Vanessa Kreitchmann para escolher a raquete ideal pro seu beach tennis.",

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Teste da raquete | Vanessa Kreitchmann</title>
+<meta name="description" content="Cinco perguntas sobre o teu jogo e um review da Vanessa para começar.">
+<link rel="preload" as="font" type="font/woff2" href="/raquete/barlow-condensed-latin-700-normal.woff2" crossorigin>
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(/raquete/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(/raquete/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/raquete/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{--preto:#0a0906;--painel:#1b1710;--linha:#4d4530;--ouro:#e6c65c;--areia:#f4efe2;--apoio:#c9bfa2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--preto);color:var(--areia);font:400 17px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.largura{max-width:1120px;margin:0 auto;padding:0 18px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.topo strong{font:700 22px/1 "Barlow Condensed",sans-serif}.topo a{color:var(--ouro);font-weight:600;font-size:15px;padding:10px 0}
+.abre img{width:100%;height:172px;object-fit:cover;object-position:50% 72%}
+.abre h1{font-size:36px;margin:18px 0 12px}.abre .sub{color:var(--apoio)}
+.teste{margin-top:18px;scroll-margin-top:12px}
+.furos{display:flex;gap:9px;align-items:center;margin-bottom:12px;color:var(--apoio);font-size:15px}
+.furos i{width:15px;height:15px;border-radius:50%;border:2px solid #8d8160}.furos i.ok{background:var(--ouro);border-color:var(--ouro)}.furos span{margin-left:4px}
+.teste h2{font-size:27px;margin-bottom:12px}.teste h2:focus{outline:none}
+.op{display:grid;gap:9px}
+.op button{min-height:52px;text-align:left;padding:12px 16px;background:var(--painel);border:1px solid var(--linha);border-radius:10px;font-weight:600}
+.op button:active,.op button[aria-pressed=true]{background:var(--ouro);border-color:var(--ouro);color:#1a160d}
+@media(hover:hover){.op button:hover{border-color:var(--ouro)}}
+.texto{background:none;border:0;padding:12px 0;min-height:44px;color:var(--apoio);text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.res h2{font-size:50px;margin:0;color:var(--ouro)}.res .abre-res{color:var(--apoio);margin-bottom:6px}.res .frase{font-size:20px;line-height:1.38;font-weight:600;margin:10px 0 18px}
+.res h3,.rev h3{font-size:22px;margin:0 0 6px}
+.res ul{margin:0 0 18px;padding-left:20px}.res li{margin:5px 0}
+.botao{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;border-radius:10px;border:2px solid var(--ouro);background:none;color:var(--ouro);font-weight:600;font-size:18px;text-align:center;text-decoration:none}
+.botao.cheio{background:var(--ouro);color:#1a160d}
+.miudo{font-size:15px;color:var(--apoio);margin:8px 0 0}
+.saida{padding:18px 0;border-top:1px solid var(--linha)}.saida>p:first-of-type{margin-bottom:12px}
+.nota{margin-top:10px;padding:12px 14px;background:var(--areia);color:#1a160d;border-radius:10px;font-size:15px}
+.nota:empty{display:none}
+.bloco{padding-top:60px}.bloco>h2{font-size:38px;margin-bottom:6px}.bloco>p{color:var(--apoio);max-width:60ch}
+.rev{margin-top:18px;border-top:1px solid var(--linha)}
+.rev details{border-bottom:1px solid var(--linha)}
+.rev summary{list-style:none;cursor:pointer;padding:16px 0;display:grid;grid-template-columns:1fr 24px;gap:2px 12px;align-items:center}
+.rev summary::-webkit-details-marker{display:none}
+.rev summary b{font:700 27px/1.05 "Barlow Condensed",sans-serif}.rev summary span{grid-column:1;color:var(--apoio)}
+.rev summary::after{content:"+";grid-column:2;grid-row:1/3;font-size:28px;color:var(--ouro);text-align:center}.rev details[open] summary::after{content:"\2212"}
+.rev .corpo{padding:0 0 22px;display:grid;gap:14px;max-width:64ch}.rev .corpo h3{font-size:20px;margin-bottom:2px}
+.fim{margin-top:64px;background:var(--painel)}.fim img{width:100%;height:300px;object-fit:cover;object-position:50% 20%}
+.fim .t{padding:26px 18px 34px}.fim h2{font-size:38px;margin-bottom:10px}.fim p{margin-bottom:18px;max-width:52ch}
+footer.largura{padding-top:26px;padding-bottom:calc(34px + env(safe-area-inset-bottom));color:var(--apoio);font-size:15px}footer p{max-width:70ch}
+@media(max-width:350px){.abre img{height:104px}.abre h1{font-size:30px;margin:12px 0 8px}.teste{margin-top:12px}.teste h2{font-size:24px;margin-bottom:9px}.res h2{font-size:40px;margin-bottom:0}}
+@media(min-width:900px){
+.abre picture{position:sticky;top:22px}
+.abre{display:grid;grid-template-columns:440px 1fr;gap:56px;align-items:start;padding-top:22px}
+.abre img{height:auto;aspect-ratio:900/1120;border-radius:4px}.abre h1{font-size:56px;margin-top:0}
+.teste{margin-top:28px}.teste h2{font-size:32px}.res h2{font-size:72px}
+.fim{display:grid;grid-template-columns:1fr 1fr;align-items:center;border-radius:4px;overflow:hidden}.fim img{height:440px}.fim .t{padding:44px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<!--rastreio-->
+</head><body>
+<header class="largura topo"><strong>Vanessa Kreitchmann</strong><a href="#reviews">Ver os reviews</a></header>
+<main>
+<div class="largura abre">
+<picture><source media="(min-width:900px)" srcset="/raquete/parede-alta.webp"><img src="/raquete/parede.webp" alt="Vanessa na frente da parede de raquetes, com uma Arion ao lado" width="900" height="608"></picture>
+<div><h1>Me conta como tu joga. Eu te digo por qual raquete começar.</h1>
+<p class="sub">São 5 perguntas, menos de 1 minuto. Não precisa deixar telefone.</p>
+<section class="teste" id="teste" aria-label="Teste da raquete"></section></div>
+</div>
+<section class="largura bloco" id="reviews"><h2>Raquetes que eu testei</h2><p>Toca no nome para ler o que eu senti em quadra e para quem ela serve.</p><div class="rev" id="lista"></div></section>
+<section class="largura"><div class="fim"><img src="/raquete/quadra.webp" alt="Vanessa em quadra de areia, esperando a bola com a raquete na mão" width="800" height="826" loading="lazy">
+<div class="t"><h2>Vai gastar numa raquete nova? Fala comigo antes.</h2><p>Na consultoria, que é paga, tu me conta o que sente em quadra e eu analiso o teu perfil. Tu sai sabendo qual comprar, ou o que ajustar na tua.</p><button class="botao cheio" data-consultoria="geral">Quero a consultoria</button><div class="nota" role="status"></div></div></div></section>
+</main>
+<footer class="largura"><p>Vanessa Kreitchmann, Porto Alegre. Alguns links são de afiliada: se tu comprar por eles, eu recebo uma comissão do Mercado Livre.</p></footer>
+<script src="/js/medidor.js" defer></script>
+<script src="/raquete/teste.js" charset="utf-8"></script></body></html>
