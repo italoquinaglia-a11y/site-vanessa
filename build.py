@@ -739,6 +739,12 @@ if __name__ == "__main__":
     # /raquete/: teste de 5 perguntas com o review dela e o botão da raquete (aprovado e no ar em 01/01/2027). O /quiz/ continua igual.
     raquete = (ROOT / "raquete" / "fonte.html").read_text(encoding="utf-8")
     write("raquete/index.html", raquete.replace("<!--rastreio-->", tracking("905228488881016")))
+    # /minha-raquete/: o mesmo teste pedindo o WhatsApp depois da 1a pergunta, consultoria como unico botao e motivo de quem nao quer (02/01/2027). Sem link no site ate o teste comecar.
+    com_contato = raquete
+    for de, para in (("<body>", '<body data-contato="1">'), (" Não precisa deixar telefone.", ""), ('<a href="#reviews">Ver os reviews</a>', "")):
+        assert com_contato.count(de) == 1, de
+        com_contato = com_contato.replace(de, para)
+    write("minha-raquete/index.html", com_contato.replace("<!--rastreio-->", tracking("905228488881016")))
     conversa = (ROOT / "conversa" / "chat_vendedor.html").read_text(encoding="utf-8")
     write("conversa/index.html", page("Atendimento Consultoria | Vanessa Kreitchmann",
         "Converse com a equipe da Vanessa Kreitchmann para escolher a raquete ideal pro seu beach tennis.",
