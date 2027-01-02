@@ -79,10 +79,10 @@ if (typeof document !== 'undefined') {
   const CONTATO = document.body.dataset.contato === '1'; let contatoVisto = false, pessoa = null;
   const V = window.VK || {}, LEAD = 'https://central-gestao-teste.italoquinaglia.workers.dev/api/publico/lead-site/vanessa-kreitchmann';
   const VISITA = (() => { try { const g = localStorage.getItem('vk_visita'); if (/^[0-9a-f-]{36}$/.test(g || '')) return g; const n = crypto.randomUUID(); localStorage.setItem('vk_visita', n); return n; } catch (e) { try { return crypto.randomUUID(); } catch (x) { return ''; } } })();
-  const postar = (url, d) => { try { fetch(url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }).catch(() => {}); } catch (e) {} };
+  const postar = async (url, d) => { try { const r = await fetch(url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(d) }); return r.status === 204; } catch (e) { return false; } };
   // Contadores diag_b_*: livres desde 16/12/2026, usados aqui para não misturar com o /quiz/.
   const contar = (e, v) => { if (CONTATO && VISITA) postar(LEAD.replace('/lead-site/', '/funil-site/'), v ? { id: VISITA, e, v } : { id: VISITA, e }); };
-  const guardar = etapa => { if (pessoa && VISITA) postar(LEAD, { id: VISITA, etapa, nome: pessoa.nome, tel: pessoa.tel, consentimento: true, origem: V.origem ? V.origem() : 'site', orig: V.detalhe ? V.detalhe() : {} }); };
+  const guardar = etapa => { if (pessoa && VISITA) return postar(LEAD, { id: VISITA, etapa, nome: pessoa.nome, tel: pessoa.tel, consentimento: true, origem: V.origem ? V.origem() : 'site', orig: V.detalhe ? V.detalhe() : {} }); };
   const abrirWhats = pedido => { medir('Contact'); contar('diag_b_agendar'); guardar('concluiu'); window.open(`https://wa.me/${FONE}?text=${encodeURIComponent(mensagemCompleta(resp, atual, pedido, V.saudacao && V.saudacao()))}`, '_blank', 'noopener'); };
   const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
   const loja = (k, cheio) => {
@@ -99,6 +99,7 @@ if (typeof document !== 'undefined') {
   const fonte = document.querySelector('.abre source'), PAREDE = [fonte.srcset, fonte.parentElement.querySelector('img').alt];
   function pergunta(foco) {
     lado(fonte, ...PAREDE);
+    atual = null;
     const p = PERGUNTAS[passo], h = el('h2', { textContent: p.q, tabIndex: -1 }), op = el('div', { className: 'op' });
     p.op.forEach(([v, t]) => { const b = el('button', { type: 'button', textContent: t }); b.setAttribute('aria-pressed', String(resp[p.id] === v)); b.onclick = () => { resp[p.id] = v; passo++; if (passo === 1) contar('diag_b_inicio'); CONTATO && !contatoVisto ? contato() : passo < PERGUNTAS.length ? pergunta(true) : resultado(); }; op.append(b); });
     caixa.className = 'teste'; caixa.replaceChildren(furos(passo), h, op);
@@ -111,16 +112,33 @@ if (typeof document !== 'undefined') {
     const [ln, , nome] = campo('Teu nome', { id: 'c-nome', type: 'text', maxLength: 60, autocomplete: 'given-name' });
     const [lt, , tel] = campo('WhatsApp com DDD', { id: 'c-tel', type: 'tel', maxLength: 20, autocomplete: 'tel', inputMode: 'tel' });
     const seguir = () => { contatoVisto = true; pergunta(true); };
-    const f = el('form', { className: 'contato', noValidate: true }, ln, nome, lt, tel, erro, el('button', { className: 'botao cheio', type: 'submit', textContent: 'Continuar o teste' }));
-    f.onsubmit = e => {
-      e.preventDefault(); const n = nome.value.trim(), bom = telOk(tel.value); [nome, tel].forEach(i => i.removeAttribute('aria-invalid'));
+    const aceita = el('input', { id: 'c-aceita', type: 'checkbox' });
+    aceita.style.cssText = 'width:22px;min-height:22px;height:22px;vertical-align:middle;margin:0 8px 4px 0';
+    const termo = el('label', { htmlFor: aceita.id }, aceita, 'Autorizo a equipe da Vanessa a me chamar pelo WhatsApp sobre a escolha da raquete e a consultoria paga, mesmo se eu parar o teste.');
+    const f = el('form', { className: 'contato', noValidate: true }, ln, nome, lt, tel, termo, erro, el('button', { className: 'botao cheio', type: 'submit', textContent: 'Continuar o teste' }));
+    f.onsubmit = async e => {
+      e.preventDefault(); if (pessoa) return; const n = nome.value.trim(), bom = telOk(tel.value); [nome, tel, aceita].forEach(i => i.removeAttribute('aria-invalid'));
       const ruim = !n ? nome : !bom ? tel : null;
       if (ruim) { erro.textContent = !n ? 'Escreve teu nome para eu saber com quem falo.' : 'Confere o número: DDD e mais 8 ou 9 dígitos.'; ruim.setAttribute('aria-invalid', 'true'); ruim.setAttribute('aria-describedby', 'erro-contato'); ruim.focus(); return; }
-      pessoa = { nome: n, tel: tel.value.trim() }; guardar('quiz'); contar('diag_b_whats'); try { fbq('track', 'Lead', { content_name: 'teste_raquete' }); } catch (x) {} try { V.leadGoogle && V.leadGoogle(pessoa.tel, ''); } catch (x) {} seguir();
+      if (!aceita.checked) {
+        erro.textContent = 'Marca a autorização ou continua sem deixar o número.';
+        aceita.setAttribute('aria-invalid', 'true'); aceita.setAttribute('aria-describedby', erro.id); aceita.focus(); return;
+      }
+      pessoa = { nome: n, tel: tel.value.trim() };
+      const salvo = guardar('quiz');
+      seguir();
+      if (!await salvo) {
+        pessoa = null;
+        caixa.prepend(el('p', { role: 'status', textContent: 'Não consegui confirmar teu contato. Tu pode seguir o teste e chamar a equipe no resultado.' }));
+        return;
+      }
+      contar('diag_b_whats');
+      try { fbq('track', 'Lead', { content_name: 'teste_raquete' }); } catch (x) {}
+      try { V.leadGoogle?.('', ''); } catch (x) {} // O aceite cobre contato no WhatsApp, sem repasse do número.
     };
     const pula = el('button', { className: 'texto', type: 'button', textContent: 'Continuar sem deixar o número' }); pula.onclick = seguir;
-    const aviso = el('p', { className: 'miudo' }, 'Ao continuar, tu autoriza a equipe da Vanessa a te chamar no WhatsApp sobre a escolha da raquete e a consultoria, que é paga. ', el('a', { href: '/privacidade/', target: '_blank', rel: 'noopener', textContent: 'Privacidade' }));
-    caixa.className = 'teste'; caixa.replaceChildren(h, el('p', { className: 'sub', textContent: 'Faltam 4 perguntas. Se tu parar no meio, eu te chamo no WhatsApp e a gente termina por lá.' }), f, aviso, pula); mostrar(h);
+    const aviso = el('p', { className: 'miudo' }, 'O contato é opcional. ', el('a', { href: '/privacidade/', target: '_blank', rel: 'noopener', textContent: 'Privacidade' }));
+    caixa.className = 'teste'; caixa.replaceChildren(h, el('p', { className: 'sub', textContent: 'Faltam 4 perguntas. Se tu quiser, a gente pode terminar pelo WhatsApp.' }), f, aviso, pula); mostrar(h);
   }
   // Quem não quer a consultoria diz o motivo com um toque e recebe a saída que combina com ele.
   function saidaSemConsultoria(k) {
@@ -147,7 +165,20 @@ if (typeof document !== 'undefined') {
     if (matchMedia('(min-width:900px)').matches) lado(fonte, '/raquete/quadra.webp', 'Vanessa em quadra de areia');
     if (CONTATO) {
       b.className = 'botao cheio'; b.onclick = () => abrirWhats('Quero saber da consultoria.'); fala.querySelector('p').textContent = dor ? 'Teu braço reclama quase sempre. Antes de gastar, fala comigo na consultoria paga: às vezes o caminho é ajustar a que tu já tem. Se a dor não passa, procura também um médico ou fisioterapeuta.' : 'Esse é o ponto de partida. Na consultoria, que é paga, a gente conversa por vídeo e eu defino peso, balance e espessura para o teu jogo.';
-      const nao = el('button', { className: 'texto', type: 'button', textContent: 'Agora não quero a consultoria' }); nao.onclick = () => { const [a, t] = saidaSemConsultoria(k); nao.replaceWith(a); t.focus({ preventScroll: true }); a.scrollIntoView({ block: 'nearest' }); }; fala.append(nao);
+      const nao = el('button', { className: 'texto', type: 'button', textContent: 'Agora não quero a consultoria' }); nao.onclick = () => {
+        if (VISITA) {
+          const recusar = () => postar(LEAD.replace('/lead-site/', '/funil-site/'), { id: VISITA, e: 'diag_b_recusa' });
+          const aviso = el('p', { role: 'status', className: 'miudo' });
+          const tentar = async () => {
+            aviso.textContent = 'Salvando tua escolha…';
+            if (await recusar()) { aviso.textContent = 'Não vamos te chamar para retomar este teste.'; return; }
+            const repetir = el('button', { type: 'button', className: 'texto', textContent: 'Tentar de novo' });
+            repetir.onclick = tentar;
+            aviso.replaceChildren('Não consegui confirmar a pausa do contato. ', repetir);
+          };
+          fala.append(aviso); tentar();
+        }
+        const [a, t] = saidaSemConsultoria(k); nao.replaceWith(a); t.focus({ preventScroll: true }); a.scrollIntoView({ block: 'nearest' }); }; fala.append(nao);
     }
     caixa.className = 'teste res';
     caixa.replaceChildren(el('p', { className: 'abre-res', textContent: 'Pelo que tu me contou, começa olhando esta:' }), h, el('p', { className: 'frase', textContent: q.frase }), el('h3', { textContent: 'Por que ela' }), el('ul', {}, ...motivos(resp, k).map(m => el('li', { textContent: m }))), el('h3', { textContent: 'Presta atenção' }), el('p', { textContent: cuidado(resp, k), style: 'margin-bottom:18px' }), ...(CONTATO ? [fala] : dor ? [fala, compra] : [compra, fala]), corr, volta);
